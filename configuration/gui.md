@@ -16,7 +16,7 @@ Set to `false` to completely disable the GUI. `/vote gui` will be blocked and re
 
 ```yaml
 vote-gui:
-  title: "&6&lVote GUI"
+  title: "&6&lᴠᴏᴛᴇ &8› &#858383ᴏᴠᴇʀᴠɪᴇᴡ"
   size: 27
   fill-empty:
     enabled: true
@@ -28,7 +28,7 @@ vote-gui:
 
 | Option | Description | Default |
 |---|---|---|
-| `title` | GUI window title. Supports `&` color codes. | `&6&lVote GUI` |
+| `title` | GUI window title. Supports `&` color codes. | `&6&lᴠᴏᴛᴇ &8› &#858383ᴏᴠᴇʀᴠɪᴇᴡ` |
 | `size` | Inventory size (9, 18, 27, 36, 45, or 54). | `27` |
 | `fill-empty.enabled` | Fill empty slots with a filler item. | `true` |
 | `fill-empty.material` | Material for filler items. | `GRAY_STAINED_GLASS_PANE` |

@@ -16,7 +16,7 @@ Set to `false` to completely disable the shop. `/vote shop` will be blocked and 
 
 ```yaml
 shop-gui:
-  title: "&6&lVote Shop"
+  title: "&6&lѕʜᴏᴘ &8› &#858383ᴠᴏᴛᴇ ѕʜᴏᴘ"
   size: 27
   fill-empty:
     enabled: true
@@ -26,7 +26,7 @@ shop-gui:
 
 | Option | Description | Default |
 |---|---|---|
-| `title` | Title of the shop GUI. Supports `&` color codes. | `&6&lVote Shop` |
+| `title` | Title of the shop GUI. Supports `&` color codes. | `&6&lѕʜᴏᴘ &8› &#858383ᴠᴏᴛᴇ ѕʜᴏᴘ` |
 | `size` | Inventory size (9, 18, 27, 36, 45, or 54). Must be a multiple of 9. | `27` |
 | `fill-empty.enabled` | Fill empty slots with a filler item. | `true` |
 | `fill-empty.material` | Material for filler items. | `GRAY_STAINED_GLASS_PANE` |

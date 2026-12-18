@@ -8,7 +8,7 @@
 |---|---|
 | Java | **21** or newer |
 | Server | Paper, Spigot or Folia **1.21+** (the plugin uses `api-version: 1.21`) |
-| Proxy (optional) | BungeeCord/Waterfall or Velocity |
+| Proxy (optional) | BungeeCord or Velocity |
 | Vote site | An account on at least one server list (TopG, PlanetMinecraft, …) |
 
 VoteSpeed has its own vote receiver. **Do not install Votifier or NuVotifier next to it** – both would try to use the
@@ -18,10 +18,10 @@ same port.
 
 | Server software | JAR |
 |---|---|
-| Paper, Purpur, other Paper forks | `VoteSpeed-Bukkit-1.0.1.jar` |
+| Paper (and forks that keep the Paper API) | `VoteSpeed-Bukkit-1.0.1.jar` |
 | Spigot / CraftBukkit | `VoteSpeed-Spigot-1.0.1.jar` |
 | Folia | `VoteSpeed-Folia-1.0.1.jar` |
-| BungeeCord / Waterfall (proxy only) | `VoteSpeed-Bungee-1.0.1.jar` |
+| BungeeCord (proxy only) | `VoteSpeed-Bungee-1.0.1.jar` |
 | Velocity (proxy only) | `VoteSpeed-Velocity-1.0.1.jar` |
 
 Downloads: [GitHub releases](https://github.com/SpeedyAlpaca722-NEW/VoteSpeed/releases). Details in

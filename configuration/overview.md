@@ -1,7 +1,9 @@
 # Configuration Files – Overview
 
-All files are in `plugins/VoteSpeed/` and are created on the first start. Every file contains English and German
-comments.
+All files are in `plugins/VoteSpeed/` and are created on the first start. `config.yml`, `sites.yml`, `rewards.yml`, `gui.yml`, `shop.yml`,
+`milestones.yml`, `pinata.yml`, `crates.yml`, `crate-history.yml` and `crate-winners.yml` contain English and German
+comments; the crate files written by the plugin (`crates/*.yml`, `crate-keys.yml`, `crate-rarities.yml`,
+`crate-pouches.yml`) have none.
 
 | File | Purpose | Reload |
 |---|---|---|

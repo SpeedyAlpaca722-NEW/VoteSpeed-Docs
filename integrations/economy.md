@@ -4,13 +4,8 @@ VoteSpeed integrates with economy plugins through Vault v1 and VaultUnlocked v2 
 
 ## Supported Economy Plugins
 
-Any economy plugin that hooks into Vault or VaultUnlocked works with VoteSpeed, including:
-
-- EssentialsX Economy
-- CMI Economy
-- TheNewEconomy
-- PlayerPoints
-- And many more
+Any economy plugin that registers an economy with Vault or VaultUnlocked works with VoteSpeed (for example EssentialsX).
+VoteSpeed talks only to the Vault/VaultUnlocked API, never to an economy plugin directly.
 
 ## Configuration
 

@@ -56,5 +56,5 @@ How a purchase works:
 Notes:
 
 - Without an economy plugin `money-price` is ignored – the item then only costs points.
-- Shop commands are plain console commands; reward prefixes such as `[money]` do **not** work here.
+- Shop commands are console commands; reward prefixes such as `[money]` and `[luckperms]` work here ([Reward prefixes](../configuration/rewards.md#reward-prefixes)).
 - `enabled: false` in `shop.yml` blocks `/vote shop` and hides it from tab completion.

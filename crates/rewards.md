@@ -57,7 +57,7 @@ fit after all is dropped at the player's feet. Items with a win limit get a "won
 
 ## Win commands
 
-Each line is one action. Lines without a tag are console commands (`*` at the start = run as the player).
+Each line is one action. Tags are not case-sensitive. Lines without a tag are console commands (`*` at the start = run as the player).
 
 | Action | Syntax | Example |
 |---|---|---|
@@ -73,7 +73,7 @@ Each line is one action. Lines without a tag are console commands (`*` at the st
 | Experience | `[EXP] amount` | `[EXP] 500` |
 | Give item | `[GIVE] MATERIAL [amount]` | `[GIVE] GOLDEN_APPLE 3` |
 | Game mode | `[GAMEMODE] mode` | `[GAMEMODE] SURVIVAL` |
-| Close inventory | `[CLOSE_INVENTORY]` | |
+| Close inventory | `[CLOSE_INVENTORY]` (or `[GO_BACK]`, same effect) | |
 | Delay | `[DELAY] seconds` – all following lines wait | `[DELAY] 2` |
 
 Placeholders: `%player%`, `%crate%` (crate/pouch name), `%reward%` (reward display name). Colours: `&` codes,

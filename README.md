@@ -86,10 +86,10 @@ All-in-one vote plugin for Minecraft servers: built-in vote receiver, rewards, p
 
 | Platform | Supported |
 |---|---|
-| Paper (and forks such as Purpur) | ✔ (reference build) |
+| Paper (forks that keep the Paper API should work) | ✔ (reference build) |
 | Spigot | ✔ |
 | Folia | ✔ |
-| BungeeCord / Waterfall | ✔ (vote receiver + forwarding) |
+| BungeeCord | ✔ (vote receiver + forwarding) |
 | Velocity | ✔ (vote receiver + forwarding) |
 
 </details>

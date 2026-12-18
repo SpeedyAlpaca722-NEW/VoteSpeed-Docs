@@ -8,7 +8,7 @@ Reload with `/vote admin reload`.
 enabled: true                 # false = the milestones GUI is disabled
 
 milestones-gui:
-  title: "&6&lMilestones"
+  title: "&6&lᴍɪʟᴇѕᴛᴏɴᴇѕ &8› &#858383ʏᴏᴜʀ ᴘʀᴏɢʀᴇѕѕ"
   size: 27                    # multiple of 9, max 54
   start-slot: 9               # first slot for milestones without an own "slot"
   fill-empty:

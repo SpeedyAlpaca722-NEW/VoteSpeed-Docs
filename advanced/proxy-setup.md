@@ -14,7 +14,7 @@ Vote site ──► Proxy (VoteSpeed-Bungee / VoteSpeed-Velocity, receiver on po
 
 | Server | JAR |
 |---|---|
-| BungeeCord / Waterfall | `VoteSpeed-Bungee-<version>.jar` |
+| BungeeCord | `VoteSpeed-Bungee-<version>.jar` |
 | Velocity | `VoteSpeed-Velocity-<version>.jar` |
 | every backend | `VoteSpeed-Bukkit/-Spigot/-Folia-<version>.jar` ([Choosing your JAR](../getting-started/choosing-your-jar.md)) |
 
