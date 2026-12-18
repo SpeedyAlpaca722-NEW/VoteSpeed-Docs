@@ -6,93 +6,112 @@
   <meta name="description" content="VoteSpeed – vote plugin for Minecraft servers: setup, configuration, commands and permissions">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/400.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/500.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/600.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/chakra-petch@5/500.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/chakra-petch@5/600.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/chakra-petch@5/700.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/400-italic.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/600.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
   <style>
+    /* Entwurf: Papier und Tinte. Stimmzettel-Gedanke: Strichliste (Tally) als einziges Zierelement,
+       Redstone-Rot als einziger Akzent, dunkle Seitenleiste als Wahlkabine. */
     :root {
-      --bg: #edefea; --side: #e1e4dd; --text: #23272c; --muted: #596068; --line: #cbd0c6;
-      --accent: #2d5aa6; --warn: #a8321f; --code: #e3e6df;
-      --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-      --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+      --paper: #f2f5f1; --ink: #14201b; --muted: #526159; --line: #c9d3cb; --code: #e4eae4;
+      --link: #0b6b56; --accent: #c8321d; --string: #2f6b3a; --num: #a8321f;
+      --side: #11221c; --side-text: #c4d2ca; --side-strong: #f1f6f2; --side-line: #24382f;
+      --head: "Chakra Petch", system-ui, sans-serif;
+      --body: "Source Serif 4", Georgia, serif;
+      --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
     }
     @media (prefers-color-scheme: dark) {
-      :root { --bg: #1b1e22; --side: #16181b; --text: #dde1da; --muted: #9aa19b; --line: #343a40;
-              --accent: #86aee8; --warn: #e5836f; --code: #23272c; }
+      :root { --paper: #0f1613; --ink: #dde6e0; --muted: #94a39a; --line: #29362f; --code: #17211c;
+              --link: #5fd0b0; --accent: #ff6b52; --string: #9bd08f; --num: #ff9a85;
+              --side: #0a100d; --side-text: #a5b5ac; --side-strong: #eef5f0; --side-line: #1d2a24; }
     }
-    html, body { background: var(--bg); }
-    body { font-family: var(--sans); color: var(--text); -webkit-font-smoothing: antialiased; }
-    a { color: var(--accent); }
+    html, body { background: var(--paper); }
+    body { font-family: var(--body); color: var(--ink); -webkit-font-smoothing: antialiased; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    ::selection { background: var(--accent); color: #fff; }
 
     /* Seitenleiste */
-    .sidebar { background: var(--side); border-right: 1px solid var(--line); width: 272px; padding-top: 14px; }
-    .sidebar > h1 { margin: 0 0 6px; padding: 6px 20px; text-align: left; font-size: 1.15rem; font-weight: 600; }
-    .sidebar > h1 a, .app-name-link { color: var(--text); }
-    .sidebar ul li a { color: var(--muted); font-size: 14px; font-weight: 400; padding: 3px 12px 3px 14px; position: relative; white-space: normal; overflow: visible; text-overflow: clip; }
+    .sidebar { background: var(--side); border-right: 0; width: 290px; padding-top: 18px; color: var(--side-text); }
+    .sidebar > h1 { margin: 0 0 10px; padding: 4px 22px 14px; text-align: left; font-family: var(--head);
+      font-size: 1.5rem; font-weight: 700; letter-spacing: .01em; border-bottom: 1px solid var(--side-line); }
+    .sidebar > h1 a, .app-name-link { color: var(--side-strong); }
+    .sidebar ul li a { color: var(--side-text); font-family: var(--head); font-size: 14px; font-weight: 500;
+      padding: 4px 14px 4px 24px; position: relative; white-space: normal; overflow: visible; text-overflow: clip; }
+    .sidebar ul li a:hover { color: var(--side-strong); text-decoration: none; }
+    .sidebar ul li.active > a { color: var(--side-strong); font-weight: 600; border: 0; }
+    .sidebar ul li.active > a::before { content: ""; position: absolute; left: 10px; top: 6px; bottom: 6px; width: 3px; background: var(--accent); }
+    .sidebar li > p, .sidebar li > p > strong, .sidebar li > strong { color: var(--side-strong); font-family: var(--head); font-weight: 700; }
+    .sidebar ul > li > strong, .sidebar ul > li > p { display: block; margin: 22px 0 4px 10px; font-size: 15px; }
     .sidebar ul ul { margin-left: 0; }
-    .sidebar ul li a:hover { color: var(--text); text-decoration: none; }
-    .sidebar ul li.active > a { color: var(--text); font-weight: 500; border: 0; }
-    .sidebar ul li.active > a::before { content: ""; position: absolute; left: 0; top: 50%; width: 6px; height: 6px;
-      margin-top: -3px; background: var(--accent); }
-    .sidebar li > p, .sidebar li > p > strong, .sidebar li > strong { color: var(--text); font-weight: 600; }
-    .sidebar ul > li > strong { display: block; margin: 20px 0 4px; font-size: 14px; font-weight: 600; color: var(--text); }
     .sidebar-toggle { background: transparent; }
-    .sidebar-toggle span { background-color: var(--text); }
-    .search { border-bottom: 1px solid var(--line); margin-bottom: 6px; padding: 6px 20px 14px; }
-    .search input { background: var(--bg); border: 1px solid var(--line); border-radius: 3px; color: var(--text);
-      font: inherit; font-size: 14px; padding: 7px 10px; }
-    .search .matching-post { border-bottom: 1px solid var(--line); }
-    .search .matching-post h2 { font-size: 14px; color: var(--text); }
-    .search .matching-post p, .search .results-panel { color: var(--muted); }
+    .sidebar-toggle span { background-color: var(--ink); }
+    .search { border-bottom: 0; margin-bottom: 4px; padding: 8px 20px 10px; }
+    .search input { background: var(--side-line); border: 1px solid transparent; border-radius: 2px; color: var(--side-strong);
+      font-family: var(--head); font-size: 14px; padding: 8px 10px; }
+    .search input::placeholder { color: var(--side-text); }
+    .search input:focus { border-color: var(--accent); outline: 0; }
+    .search .matching-post { border-bottom: 1px solid var(--side-line); }
+    .search .matching-post h2 { font-size: 14px; color: var(--side-strong); }
+    .search .matching-post p, .search .results-panel { color: var(--side-text); }
+    .search a:hover { text-decoration: none; }
+    .progress { background-color: var(--accent); height: 2px; }
 
     /* Inhalt */
     .content { padding-top: 0; }
-    .markdown-section { max-width: 46rem; padding: 36px 32px 72px; color: var(--text); font-size: 15.5px; line-height: 1.7; }
-    .markdown-section h1, .markdown-section h2, .markdown-section h3, .markdown-section h4 { color: var(--text); font-weight: 600; }
-    .markdown-section h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 1.2rem; letter-spacing: -.02em; }
-    .markdown-section h2 { font-size: 1.45rem; margin: 2.6rem 0 .8rem; letter-spacing: -.01em; }
-    .markdown-section h3 { font-size: 1.12rem; margin: 1.8rem 0 .5rem; }
-    .markdown-section a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px;
+    .markdown-section { max-width: 44rem; padding: 44px 32px 80px; color: var(--ink); font-size: 17px; line-height: 1.75; }
+    .markdown-section h1, .markdown-section h2, .markdown-section h3, .markdown-section h4,
+    .markdown-section h1 a, .markdown-section h2 a, .markdown-section h3 a, .markdown-section h4 a {
+      color: var(--ink); font-family: var(--head); font-weight: 600; text-decoration: none; }
+    .markdown-section h1 a span, .markdown-section h2 a span, .markdown-section h3 a span, .markdown-section h4 a span { color: inherit; }
+    .markdown-section h1 { font-size: 2.6rem; line-height: 1.1; margin: 0 0 1.4rem; font-weight: 700; letter-spacing: -.01em; }
+    /* Zierelement: Strichliste unter dem Seitentitel */
+    .markdown-section h1::after { content: ""; display: block; width: 72px; height: 22px; margin-top: 18px; background: var(--accent);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 22'%3E%3Cg stroke='black' stroke-width='3.2' stroke-linecap='round'%3E%3Cpath d='M8 2v18M22 2v18M36 2v18M50 2v18M2 16L58 5'/%3E%3C/g%3E%3C/svg%3E") no-repeat;
+              mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 22'%3E%3Cg stroke='black' stroke-width='3.2' stroke-linecap='round'%3E%3Cpath d='M8 2v18M22 2v18M36 2v18M50 2v18M2 16L58 5'/%3E%3C/g%3E%3C/svg%3E") no-repeat; }
+    .markdown-section h2 { font-size: 1.6rem; line-height: 1.2; margin: 3rem 0 .9rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+    .markdown-section h3 { font-size: 1.2rem; margin: 2rem 0 .5rem; }
+    .markdown-section h4 { font-size: 1.05rem; margin: 1.6rem 0 .4rem; }
+    .markdown-section a { color: var(--link); text-decoration: underline; text-underline-offset: 3px;
       text-decoration-thickness: 1px; font-weight: 400; border: 0; }
     .markdown-section a:hover { text-decoration-thickness: 2px; }
-    .markdown-section h1 a, .markdown-section h2 a, .markdown-section h3 a, .markdown-section h4 a {
-      color: var(--text); text-decoration: none; }
-    .markdown-section h1 a span, .markdown-section h2 a span, .markdown-section h3 a span { color: var(--text); }
-    .progress { background-color: var(--accent); height: 2px; }
-    .markdown-section strong { color: var(--text); font-weight: 600; }
-    .markdown-section hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
+    .markdown-section strong { color: var(--ink); font-weight: 600; }
+    .markdown-section li { margin: .25em 0; }
+    .markdown-section hr { border: 0; border-top: 1px solid var(--line); margin: 2.4rem 0; }
     .markdown-section blockquote { background: transparent; border-left: 3px solid var(--accent); border-radius: 0;
-      color: var(--text); margin: 1.2em 0; padding: .1em 0 .1em 1em; }
+      color: var(--ink); margin: 1.4em 0; padding: .1em 0 .1em 1.1em; font-style: italic; }
     .markdown-section blockquote p { margin: .4em 0; }
 
     /* Tabellen: nur waagerechte Linien */
-    .markdown-section table { display: block; width: 100%; overflow-x: auto; border-collapse: collapse; margin: 1.2em 0; }
-    .markdown-section th, .markdown-section td { border: 0; border-bottom: 1px solid var(--line); padding: 8px 14px 8px 0;
-      text-align: left; vertical-align: top; }
-    .markdown-section th { font-weight: 600; border-bottom: 2px solid var(--text); }
+    .markdown-section table { display: block; width: 100%; overflow-x: auto; border-collapse: collapse; margin: 1.4em 0; font-size: 15px; line-height: 1.5; }
+    .markdown-section th, .markdown-section td { border: 0; border-bottom: 1px solid var(--line); padding: 9px 16px 9px 0; text-align: left; vertical-align: top; }
+    .markdown-section th { font-family: var(--head); font-weight: 600; border-bottom: 2px solid var(--ink); }
     .markdown-section tr, .markdown-section tr:nth-child(2n) { background: transparent; border: 0; }
 
     /* Code */
-    .markdown-section code { font-family: var(--mono); font-size: 86%; background: var(--code); color: var(--text);
-      border-radius: 3px; padding: .12em .35em; margin: 0; }
-    .markdown-section pre { background: var(--code); border-radius: 4px; margin: 1.2em 0; padding: 0; }
-    .markdown-section pre > code { display: block; background: transparent; padding: 14px 16px; font-size: 13px; line-height: 1.55; }
-    .docsify-copy-code-button { background: var(--bg) !important; color: var(--muted) !important;
-      border: 1px solid var(--line) !important; border-radius: 3px !important; font-size: 12px !important; }
-    .token.comment, .token.prolog { color: var(--muted); }
-    .token.key, .token.atrule, .token.property, .token.tag, .token.keyword { color: var(--accent); }
-    .token.string, .token.attr-value { color: #3d7a3a; }
-    .token.number, .token.boolean, .token.constant { color: var(--warn); }
-    @media (prefers-color-scheme: dark) { .token.string, .token.attr-value { color: #9bcf8f; } }
+    .markdown-section code { font-family: var(--mono); font-size: 84%; background: var(--code); color: var(--ink); border-radius: 2px; padding: .12em .35em; margin: 0; }
+    .markdown-section pre { background: var(--code); border-left: 3px solid var(--line); border-radius: 0; margin: 1.4em 0; padding: 0; }
+    .markdown-section pre > code { display: block; background: transparent; padding: 16px 18px; font-size: 13.5px; line-height: 1.6; }
+    .docsify-copy-code-button { background: var(--paper) !important; color: var(--muted) !important;
+      border: 1px solid var(--line) !important; border-radius: 2px !important; font-family: var(--head) !important; font-size: 12px !important; }
+    .token.comment, .token.prolog { color: var(--muted); font-style: italic; }
+    .token.key, .token.atrule, .token.property, .token.tag, .token.keyword { color: var(--link); }
+    .token.string, .token.attr-value { color: var(--string); }
+    .token.number, .token.boolean, .token.constant { color: var(--num); }
 
     /* Blättern */
-    .docsify-pagination-container { border-top: 1px solid var(--line); margin-top: 3rem; padding-top: 1rem; }
+    .docsify-pagination-container { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1.2rem; }
     .pagination-item a, .pagination-item a:hover { text-decoration: none; }
-    .pagination-item-label { color: var(--muted); }
-    .pagination-item-title { color: var(--accent); }
-    @media (max-width: 768px) { .markdown-section { padding: 24px 16px 48px; } }
+    .pagination-item-label { color: var(--muted); font-family: var(--head); }
+    .pagination-item-title { color: var(--link); font-family: var(--head); font-weight: 600; }
+    @media (max-width: 768px) {
+      .markdown-section { padding: 28px 18px 56px; font-size: 16.5px; }
+      .markdown-section h1 { font-size: 2.1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
   </style>
 </head>
 <body>
