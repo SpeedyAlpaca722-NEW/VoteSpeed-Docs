@@ -14,20 +14,14 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/600.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
   <style>
-    /* Entwurf: Papier und Tinte. Stimmzettel-Gedanke: Strichliste (Tally) als einziges Zierelement,
-       Redstone-Rot als einziger Akzent, dunkle Seitenleiste als Wahlkabine. */
     :root {
-      --paper: #f2f5f1; --ink: #14201b; --muted: #526159; --line: #c9d3cb; --code: #e4eae4;
-      --link: #0b6b56; --accent: #c8321d; --string: #2f6b3a; --num: #a8321f;
-      --side: #11221c; --side-text: #c4d2ca; --side-strong: #f1f6f2; --side-line: #24382f;
+      --paper: #0b1322; --ink: #dbe4f3; --muted: #8b9bb8; --line: #213050; --code: #111c33;
+      --link: #6db3ff; --accent: #4ea1ff; --string: #8fd3b0; --num: #f2b277;
+      --side: #070e1b; --side-text: #9fb0cc; --side-strong: #f1f5fc; --side-line: #172640;
       --head: "Chakra Petch", system-ui, sans-serif;
       --body: "Source Serif 4", Georgia, serif;
       --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root { --paper: #0f1613; --ink: #dde6e0; --muted: #94a39a; --line: #29362f; --code: #17211c;
-              --link: #5fd0b0; --accent: #ff6b52; --string: #9bd08f; --num: #ff9a85;
-              --side: #0a100d; --side-text: #a5b5ac; --side-strong: #eef5f0; --side-line: #1d2a24; }
+      color-scheme: dark;
     }
     html, body { background: var(--paper); }
     body { font-family: var(--body); color: var(--ink); -webkit-font-smoothing: antialiased; }
@@ -67,11 +61,7 @@
     .markdown-section h1 a, .markdown-section h2 a, .markdown-section h3 a, .markdown-section h4 a {
       color: var(--ink); font-family: var(--head); font-weight: 600; text-decoration: none; }
     .markdown-section h1 a span, .markdown-section h2 a span, .markdown-section h3 a span, .markdown-section h4 a span { color: inherit; }
-    .markdown-section h1 { font-size: 2.6rem; line-height: 1.1; margin: 0 0 1.4rem; font-weight: 700; letter-spacing: -.01em; }
-    /* Zierelement: Strichliste unter dem Seitentitel */
-    .markdown-section h1::after { content: ""; display: block; width: 72px; height: 22px; margin-top: 18px; background: var(--accent);
-      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 22'%3E%3Cg stroke='black' stroke-width='3.2' stroke-linecap='round'%3E%3Cpath d='M8 2v18M22 2v18M36 2v18M50 2v18M2 16L58 5'/%3E%3C/g%3E%3C/svg%3E") no-repeat;
-              mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 22'%3E%3Cg stroke='black' stroke-width='3.2' stroke-linecap='round'%3E%3Cpath d='M8 2v18M22 2v18M36 2v18M50 2v18M2 16L58 5'/%3E%3C/g%3E%3C/svg%3E") no-repeat; }
+    .markdown-section h1 { font-size: 2.6rem; line-height: 1.1; margin: 0 0 1.6rem; font-weight: 700; letter-spacing: -.01em; }
     .markdown-section h2 { font-size: 1.6rem; line-height: 1.2; margin: 3rem 0 .9rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
     .markdown-section h3 { font-size: 1.2rem; margin: 2rem 0 .5rem; }
     .markdown-section h4 { font-size: 1.05rem; margin: 1.6rem 0 .4rem; }
