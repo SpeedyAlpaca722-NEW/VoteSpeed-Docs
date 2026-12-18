@@ -1,5 +1,7 @@
 # Vote Points & Shop
 
+![The vote shop](../assets/img/shop-gui.png)
+
 ## Vote points
 
 Every vote gives points when `points.enabled` is `true`:

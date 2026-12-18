@@ -2,6 +2,8 @@
 
 This guide takes a single Paper/Spigot/Folia server from installation to the first rewarded vote.
 
+![The vote GUI (/vote)](../assets/img/vote-gui.png)
+
 ## 1. Install and start
 
 Put the JAR into `plugins/`, start the server, stop it again (or keep it running and use `/vote admin reload` later).

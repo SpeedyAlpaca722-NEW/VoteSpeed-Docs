@@ -3,6 +3,8 @@
 Milestones are **one-time rewards for total votes** (for example 10, 50 and 100 votes). Each milestone can be received
 only once per player; claimed milestones are stored in the database.
 
+![The milestones GUI](../assets/img/milestones-gui.png)
+
 ## Enable
 
 ```yaml

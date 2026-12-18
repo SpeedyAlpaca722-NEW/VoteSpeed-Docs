@@ -3,6 +3,8 @@
 A VoteParty is a server-wide goal: every vote (from any player) increases one global counter. When the counter
 reaches the goal, all online players get the VoteParty rewards.
 
+![VoteParty progress](../assets/img/voteparty-bossbar.png)
+
 ## Configuration
 
 ```yaml

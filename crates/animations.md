@@ -2,6 +2,8 @@
 
 A crate can use three kinds of visuals. They are set per crate (in the file or in the [editor](editor.md)).
 
+![A world animation](../assets/img/crate-animation.png)
+
 | Kind | Key | Where it plays |
 |---|---|---|
 | GUI opening style | `open-style` | in an inventory GUI |

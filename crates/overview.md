@@ -3,6 +3,8 @@
 VoteSpeed contains a complete crate system. You do not need CrateReloaded, CrazyCrates or similar plugins
 (if you prefer those, see [External Crate Plugins](../integrations/crate-plugins.md)).
 
+![A crate opening](../assets/img/crate-opening.png)
+
 ## Building blocks
 
 | Part | What it is | Configured in |

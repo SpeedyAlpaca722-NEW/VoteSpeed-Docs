@@ -1,5 +1,7 @@
 # Top Voters & Resets
 
+![Top voters](../assets/img/top-voters.png)
+
 ## Leaderboards
 
 `/vote top <period> [page]` (permission `votespeed.top`) shows 10 players per page.

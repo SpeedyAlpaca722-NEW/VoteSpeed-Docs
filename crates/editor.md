@@ -4,6 +4,8 @@
 /crate admin editor
 ```
 
+![The in-game crate editor](../assets/img/crate-editor.png)
+
 Permission: `votespeed.admin`. Players only. Every change is written to the YAML files immediately; you do not need
 to edit files by hand. Each button explains its clicks in its lore (left/right/shift-click, ±1/±10 etc.).
 

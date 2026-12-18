@@ -1,5 +1,7 @@
 # Installation
 
+![The VoteSpeed JAR in the plugins folder](../assets/img/installation-plugins-folder.png)
+
 ## Requirements
 
 | | |
