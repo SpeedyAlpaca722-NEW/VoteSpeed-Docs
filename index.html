@@ -307,6 +307,19 @@
         copyCode: { buttonText: 'Copy', errorText: 'Error', successText: 'Copied' },
         pagination: { previousText: 'Previous', nextText: 'Next', crossChapter: true },
         plugins: [function (hook, vm) {
+          hook.afterEach(function (html) {
+            // Relative Seitenlinks (GitHub-Stil: "x.md", "../ordner/x.md") gegen den Ordner der aktuellen Seite aufloesen,
+            // damit aus "#/../support/x" bzw. "#/x" die richtige Adresse "#/support/x" wird.
+            var dir = vm.route.path.replace(/[^\/]*$/, '');
+            return html.replace(/href="#\/([^"?#]*)([?#][^"]*)?"/g, function (all, path, rest) {
+              if (path.indexOf('..') < 0 && path.indexOf('/') >= 0) return all;
+              var parts = (dir + path).split('/'), out = [];
+              for (var i = 0; i < parts.length; i++) {
+                if (parts[i] === '..') out.pop(); else if (parts[i] && parts[i] !== '.') out.push(parts[i]);
+              }
+              return 'href="#/' + out.join('/') + (rest || '') + '"';
+            });
+          });
           hook.ready(function () {
             var side = document.querySelector('.sidebar');
             side.addEventListener('click', toggle); side.addEventListener('keydown', toggle);

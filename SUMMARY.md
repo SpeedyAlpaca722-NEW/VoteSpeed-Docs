@@ -24,7 +24,7 @@
 
 ## Crates
 
-* [Overview](crates/overview.md)
+* [Crates Overview](crates/overview.md)
 * [Crate Files](crates/crate-files.md)
 * [Keys](crates/keys.md)
 * [Rewards & Win Commands](crates/rewards.md)
@@ -37,14 +37,14 @@
 
 ## PinataParty
 
-* [Overview](pinata/overview.md)
+* [PinataParty Overview](pinata/overview.md)
 * [Configuration (pinata.yml)](pinata/configuration.md)
 * [Pinata Rewards](pinata/rewards.md)
 * [Pinata Commands](pinata/commands.md)
 
 ## Configuration
 
-* [File Overview](configuration/overview.md)
+* [Config Files Overview](configuration/overview.md)
 * [Main Config (config.yml)](configuration/config.md)
 * [Vote Sites (sites.yml)](configuration/sites.md)
 * [Rewards (rewards.yml)](configuration/rewards.md)

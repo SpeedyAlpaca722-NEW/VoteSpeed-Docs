@@ -68,7 +68,12 @@ the next day).
 ```
 
 A manual event works even when `double-rewards.enabled` is `false` and has priority over scheduled windows.
-It is kept in memory only, so a restart ends it.
+
+**Restarts and crashes:** the remaining time of a manual event is saved (`plugins/VoteSpeed/double-votes.properties`)
+and only runs down while the server is online. If you start 60 minutes at 13:00, the server stops at 13:30 and comes
+back at 13:40, the event continues with its remaining 30 minutes. While the server is offline the event is paused.
+After a crash the remaining time is at most 15 seconds higher than it really was. Scheduled windows
+(`double-rewards.schedules`) follow the clock and are not paused.
 
 ## What the multipliers actually do
 
