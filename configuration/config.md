@@ -28,8 +28,8 @@ receiver:
   `default`.
 - **v1 (RSA):** the vote site needs the public key from `plugins/VoteSpeed/rsa/public.key`. Set
   `disable-v1-protocol: true` if no site uses v1.
-- Built-in protection on backends (fixed): 20 votes/minute per IP with a burst of 5, replay protection
-  (60 s), max. 50 connections, 10 s timeout. On proxies these values are configurable
+- Built-in protection on backends (fixed): 20 votes/minute per IP with a burst of 5, max. 50 connections,
+  10 s timeout. On proxies these values (and an optional IP whitelist) are configurable
   ([Proxy Setup](../advanced/proxy-setup.md)).
 - On a backend behind a proxy that forwards votes, disable the receiver: `port: -1` and `auto-port-finder: false`.
 

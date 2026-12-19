@@ -13,7 +13,8 @@ A token set to `CHANGE_ME` or left empty is replaced by a secure random token on
 You can define several tokens (`receiver.tokens.<name>`), e.g. one per vote site.
 
 Built-in protection (fixed defaults on game servers, configurable on proxies): rate limit (20 votes/minute,
-burst 5), replay protection (60 s), at most 50 concurrent connections, 10 s connection timeout.
+burst 5), at most 50 concurrent connections, 10 s connection timeout. Forwarded votes from a proxy are
+signed and a repeated signature is rejected ([Proxy Setup](../advanced/proxy-setup.md)).
 
 ## 2. Checks
 

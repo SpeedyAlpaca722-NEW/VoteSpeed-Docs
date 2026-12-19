@@ -16,7 +16,7 @@ All-in-one vote plugin for Minecraft servers: built-in vote receiver, rewards, p
 
 ## At a glance
 
-- **Votes:** built-in receiver for Votifier v1 (RSA) and v2 (tokens), with rate limit, replay protection and IP whitelist
+- **Votes:** built-in receiver for Votifier v1 (RSA) and v2 (tokens), with rate limit and connection limits (IP whitelist on proxies)
 - **Rewards:** rules with conditions, random pools and chances; offline votes are queued or stored as claims (`/vote claim`)
 - **Points and shop:** vote points, a GUI shop, streaks, VoteParty and one-time milestones
 - **Crates:** built in, with 33 GUI opening styles, 82 world animations and a full in-game editor

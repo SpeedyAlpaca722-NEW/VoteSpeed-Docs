@@ -100,11 +100,11 @@ Proxy config changes are applied with **`/bvote reload`** (no proxy restart need
 |---|---|
 | `forwarding.method: player` | The vote goes to the server the player is on. If the player is offline: to one backend (with `gamemodes`) or to all backends. |
 | `forwarding.method: all` | Every vote goes to every backend. Only useful if each backend has its **own** database. |
-| `forwarding.proxy-processing` | Also process the vote on the proxy itself. Normally `false`. |
-| `forwarding.secret` | Shared secret. Forwarded votes are signed; backends with the same secret accept only signed, fresh votes. |
+| `forwarding.proxy-processing` | Reserved, currently has **no effect**: the proxy never processes votes itself. Leave it `false`. |
+| `forwarding.secret` | Shared secret. Forwarded votes are signed; backends with the same secret accept only signed, fresh votes and reject a repeated signature. |
 | `forwarding.queue.*` | Queue for votes that cannot be delivered yet (see [Vote queue](#vote-queue)). |
 | `forwarding.gamemodes` | Map backend server name → gamemode (see below). |
-| `security.*` | Rate limit per IP, optional IP whitelist (wildcards and CIDR), replay protection, connection limits. |
+| `security.*` | Rate limit per IP, optional IP whitelist (wildcards and CIDR), connection limits. `security.replay-protection.*` is read but currently **not applied** to incoming votes. |
 | `admin-players` | Names that may use `/bvote` ([Proxy Commands](../commands/proxy-commands.md)). |
 
 ## Step 3 – Configure every backend
