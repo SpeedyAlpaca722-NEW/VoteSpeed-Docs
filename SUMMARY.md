@@ -78,6 +78,7 @@
 * [Database (SQLite / MySQL)](advanced/database.md)
 * [Backups and Moving the Database](features/backup.md)
 * [Migrating from VotingPlugin](features/migration.md)
+* [Health Check](features/admin-check.md)
 * [External Reward Files](advanced/external-rewards.md)
 * [Placeholders Reference](advanced/placeholders-reference.md)
 * [Usage Statistics (bStats)](advanced/statistics.md)
