@@ -2,9 +2,6 @@
 
 Reload with `/vote admin pinata reload` (`/vote admin reload` does not reload `pinata.yml`).
 
-Options marked **(no effect)** are not read by the plugin – see
-[Known Limitations](../support/known-limitations.md#options-without-effect).
-
 ## General
 
 ```yaml
@@ -14,7 +11,6 @@ auto-summon:
 votes-needed: 20         # votes for the pinata vote counter
 amount: 1                # piñatas per event
 max-concurrent: 3        # max active piñatas
-event-type: AUTO_SUMMON  # (no effect)
 ```
 
 ## Mob
@@ -31,7 +27,6 @@ mob:
     carpet: true
     carpet-type: RAINBOW             # RAINBOW (cycling) or a carpet material, e.g. RED_CARPET
   name-visible: false                # true = name tag always visible (overlaps the holograms), false = only when aiming at it
-  # llama.color, llama.chest         # (no effect)
   # entity-type                      # only read as a fallback when advanced.entity-type is missing (old configs)
 
 advanced:
@@ -49,7 +44,6 @@ bossbar:
   title: '&d&lPIÑATA &7- &c%health%&7/&c%maxHealth% &fHITS'
   color: PURPLE          # BLUE, GREEN, PINK, PURPLE, RED, WHITE, YELLOW
   style: SEGMENTED_10    # SOLID, SEGMENTED_6, SEGMENTED_10, SEGMENTED_12, SEGMENTED_20
-  global: true           # (no effect)
 
 countdown:               # boss bar countdown before an automatic spawn
   enabled: true
@@ -87,7 +81,6 @@ visuals:
   glow-color: RAINBOW              # RAINBOW or a colour name (GOLD, RED, AQUA, …)
   particles:
     enabled: true
-    style: SPARKS                  # (no effect)
   sound-on-hit: ENTITY_PLAYER_ATTACK_STRONG
   sound-on-death: ENTITY_GENERIC_EXPLODE
   fireworks-on-death: 3            # 0 = none
@@ -96,7 +89,6 @@ visuals:
   firework-type: BALL_LARGE        # BALL, BALL_LARGE, BURST, CREEPER, STAR
   firework-flicker: true
   firework-trail: true
-  # smooth-rainbow, particle-update-rate, death-beat   # (no effect)
 
 death-messages:          # random message on death
   enabled: false
@@ -144,7 +136,6 @@ anti-stuck:
   enabled: true
   idle-timeout-seconds: 60   # teleport back to its spawn point after N seconds without hits (0 = off)
   keep-chunk-loaded: true
-  # void-teleport, async-chunk-loading, block-collision-recovery   # (no effect)
 ```
 
 ## Abilities
@@ -158,10 +149,9 @@ On each hit the abilities are rolled in order; the **first** that succeeds is us
 | `shoot_up` | `chance`, `sound` | launches the piñata into the air |
 | `baby_transform` | `chance`, `sound` | turns into a baby |
 | `speed_up` | `chance`, `sound` | short speed burst |
-| `invisibility` | `chance`, `duration-min-seconds`, `duration-max-seconds`, `sound`, `particles` (`enabled`, `particle-type`, `particle-amount`, `particle-trail-ticks`) | invisible for a random time |
+| `invisibility` | `chance`, `sound` | invisible for 3 to 8 seconds (random) |
 
-Every ability has `enabled`. `abilities.multiply`, `abilities.shield` and `invisibility.duration-ticks` are
-**(no effect)**.
+Every ability has `enabled`.
 
 ## Spawn locations
 

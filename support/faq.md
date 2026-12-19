@@ -79,7 +79,7 @@ No, it is a weight. A reward with weight 10 is twice as likely as one with 5, wh
 
 ### Some crate options do nothing
 
-Options that had no effect were either implemented or removed; old files that still contain them load without errors.
+Options that had no effect were removed; old files that still contain them load without errors.
 What is left is listed in [Known Limitations](known-limitations.md).
 
 ## PinataParty

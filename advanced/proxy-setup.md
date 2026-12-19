@@ -198,11 +198,12 @@ Remaining limits:
 
 | Applied immediately | Needs more |
 |---|---|
-| language and texts, `admin-players`, `notifications.join-notify`, `receiver.debug`, `forwarding.*` (method, secret, gamemodes, queue, channel) | **Receiver settings** (host, port, tokens, v1 protocol, `security.*`): the receiver is restarted automatically – votes arriving during the few seconds of restart are lost. It is only restarted when one of these settings really changed. |
+| language and texts, `admin-players`, `notifications.join-notify`, `receiver.debug`, `forwarding.*` (method, secret, gamemodes, queue, channel) | **Receiver settings** (host, port, tokens, v1 protocol, `security.*`): the receiver is replaced automatically: the old one releases the port, the new one starts right away and the old one finishes its open connections in the background. It is only replaced when one of these settings really changed. |
 
 - If the config file cannot be read, nothing changes and the old config stays active.
-- If the restarted receiver cannot start with the new settings, the previous settings are restored and the
-  command reports it. A port that is busy is only logged by the receiver (`auto-port-finder` picks a free one).
+- If the new receiver cannot start with the new settings (for example the port is taken and `auto-port-finder` is
+  off), the previous settings are restored and the command reports it. With `auto-port-finder` on, a free port is
+  used instead.
 - If you change `forwarding.channel`, set the same channel on every backend (the reload reminds you).
 - bStats and the plugin itself are not reloaded – use a restart to update the plugin jar.
 
