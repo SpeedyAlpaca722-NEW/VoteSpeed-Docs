@@ -23,6 +23,9 @@ There are two kinds of placeholders:
 
 ## Rankings
 
+Ranks, top lists and the `server_*` numbers are cached for about 10 seconds, so scoreboards and holograms can refresh
+often without querying the database each time. Players hidden with `/vote admin top ignore` do not count in vote ranks.
+
 | Placeholder | Value |
 |---|---|
 | `%votespeed_total_rank%` | rank by total votes, e.g. `#4` |

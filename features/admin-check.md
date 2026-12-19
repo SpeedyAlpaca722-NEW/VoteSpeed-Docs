@@ -16,6 +16,10 @@ It only reads. It sends no vote, changes no data and shows no tokens, passwords 
 | Backups | Enabled, age of the newest backup |
 | Other | Invalid `timezone`, `[money]` rewards without an economy plugin, `forwarding` without a secret |
 
+If votes arrived under a service name that is not in `sites.yml`, the check also writes ready-made entries to
+`suggested-sites.yml` in the plugin folder. Copy the ones you want into `sites.yml` and enter the vote link.
+`sites.yml` itself is never changed.
+
 Each line is marked `[OK]`, `[INFO]`, `[WARN]` or `[FAIL]` and says what to do. `[FAIL]` means voting does not work until it is fixed.
 
 ## What it cannot check

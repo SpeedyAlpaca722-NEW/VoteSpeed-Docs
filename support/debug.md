@@ -26,7 +26,7 @@ With debug mode on you additionally get:
 - every incoming vote with protocol, sender address and the raw vote (service name, user name, timestamp),
 - how the service name was matched to your `sites.yml` entry, whether the player is online, and the processing mode,
 - full stack traces for failed connections and votes,
-- details of the Redis sync, security checks, the update check, the bStats start and the proxy player switches.
+- details of security checks, the update check, the bStats start and the proxy player switches.
 
 Normal vote messages (received, processed, duplicate) are always shown, with or without debug mode.
 
