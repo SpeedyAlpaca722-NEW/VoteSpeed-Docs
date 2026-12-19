@@ -127,13 +127,14 @@ Shop commands are **console commands**; `%player%` is replaced with the buyer's 
 
 ## Purchase flow
 
-1. If `money-price` is set and an economy is available, the balance is checked.
+1. If `money-price` is set, an economy must be available (otherwise the purchase is refused, see below) and the balance is checked.
 2. The point price is deducted (not enough points → message, nothing happens).
 3. The money price is withdrawn; if that fails, the points are refunded.
 4. The commands run.
 
-> If no economy plugin is available, `money-price` is **ignored** and the item costs points only. Install Vault or
-> VaultUnlocked with an economy plugin when you use money prices.
+> If no economy plugin is available, items with a `money-price` **cannot be bought**: the player gets the message
+> `vote-shop-no-economy`, no points are spent, and the console warns at startup. Install Vault or VaultUnlocked with an
+> economy plugin when you use money prices.
 
 ## Bedrock Players
 

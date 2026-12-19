@@ -40,6 +40,10 @@ forwarding:
   channel: "votespeed:vote"
   proxy-processing: false
   secret: "a-long-random-text"    # same value on every backend
+  queue:                          # votes that cannot be delivered yet, see "Vote queue" below
+    enabled: true
+    max-per-server: 500
+    max-age-minutes: 1440
   gamemodes: {}                   # optional, see below
 security:
   rate-limit: { enabled: true, max-per-minute: 20, burst-size: 5 }
@@ -69,6 +73,9 @@ forwarding.method=player
 forwarding.channel=votespeed\:vote
 forwarding.proxy-processing=false
 forwarding.secret=a-long-random-text
+forwarding.queue.enabled=true
+forwarding.queue.max-per-server=500
+forwarding.queue.max-age-minutes=1440
 forwarding.gamemode.lobby-1=lobby
 forwarding.gamemode.citybuild-1=citybuild
 security.rate-limit.enabled=true
@@ -84,7 +91,8 @@ admin-players=
 notifications.join-notify=true
 ```
 
-Proxy changes need a **proxy restart** (`/bvote reload` does not reload).
+Proxy config changes are applied with **`/bvote reload`** (no proxy restart needed), see
+[Reload](#reload) below.
 
 ### Options
 
@@ -94,6 +102,7 @@ Proxy changes need a **proxy restart** (`/bvote reload` does not reload).
 | `forwarding.method: all` | Every vote goes to every backend. Only useful if each backend has its **own** database. |
 | `forwarding.proxy-processing` | Also process the vote on the proxy itself. Normally `false`. |
 | `forwarding.secret` | Shared secret. Forwarded votes are signed; backends with the same secret accept only signed, fresh votes. |
+| `forwarding.queue.*` | Queue for votes that cannot be delivered yet (see [Vote queue](#vote-queue)). |
 | `forwarding.gamemodes` | Map backend server name → gamemode (see below). |
 | `security.*` | Rate limit per IP, optional IP whitelist (wildcards and CIDR), replay protection, connection limits. |
 | `admin-players` | Names that may use `/bvote` ([Proxy Commands](../commands/proxy-commands.md)). |
@@ -163,11 +172,45 @@ Enter on the vote site:
 Backends send their vote sites to the proxy when a player joins. On a backend with VoteSpeed `/vote` is forwarded
 to that backend; on servers without VoteSpeed the proxy shows the synced vote links.
 
-## Limitations of plugin messaging
+## Vote queue
 
-- A plugin message can only be delivered to a backend that has **at least one player online**. Votes for offline
-  players are therefore only delivered to backends with players. There is no queue on the proxy.
-- The proxy needs the player to be online on the network to send the vote to "the player's server".
+A plugin message can only be sent to a backend that has **at least one player online**. So that no vote is lost
+when the target server is empty, the proxy keeps such votes in a queue and delivers them later:
+
+- **When is a vote queued?** When the target backend has no player at that moment: the server of the voting
+  player (briefly between two servers), every backend for an offline player (`method: all` or without
+  `gamemodes`), or – with `gamemodes` – no configured backend has a player.
+- **When is it delivered?** About 1.5 seconds after a player connects to the target server, and additionally
+  every 10 seconds for all servers that now have players. Each vote is removed from the queue when it was
+  sent, so it is delivered **once**. With `gamemodes` a queued vote goes to the **first configured server that
+  gets a player** – exactly one backend, as before.
+- **Limits:** `queue.max-per-server` (default 500, the oldest vote is dropped when full) and
+  `queue.max-age-minutes` (default 1440 = 24 h, older votes are dropped). `queue.enabled: false` restores the
+  old behaviour (votes for empty servers are dropped and logged).
+- **Restart:** the queue is saved to `pending-votes.json` in the proxy plugin folder and loaded again on start.
+- `/bvote status` shows how many votes are waiting. The proxy console logs queuing, delivery, overflow and expiry.
+
+Remaining limits:
+
+- The proxy sends the plugin message but cannot confirm that the backend processed it (plugin not installed,
+  wrong channel/secret). Check the backend console in that case.
+- If the whole network is empty, votes wait until the first player joins the target server (or expire).
+- The proxy needs the player to be online on the network to send the vote to "the player's server"; otherwise the
+  offline path above is used.
+
+## Reload
+
+`/bvote reload` re-reads the proxy config (`config.yml` / `config.properties`) and the language file:
+
+| Applied immediately | Needs more |
+|---|---|
+| language and texts, `admin-players`, `notifications.join-notify`, `receiver.debug`, `forwarding.*` (method, secret, gamemodes, queue, channel) | **Receiver settings** (host, port, tokens, v1 protocol, `security.*`): the receiver is restarted automatically – votes arriving during the few seconds of restart are lost. It is only restarted when one of these settings really changed. |
+
+- If the config file cannot be read, nothing changes and the old config stays active.
+- If the restarted receiver cannot start with the new settings, the previous settings are restored and the
+  command reports it. A port that is busy is only logged by the receiver (`auto-port-finder` picks a free one).
+- If you change `forwarding.channel`, set the same channel on every backend (the reload reminds you).
+- bStats and the plugin itself are not reloaded – use a restart to update the plugin jar.
 
 ## Hosting panels (Pterodactyl etc.)
 

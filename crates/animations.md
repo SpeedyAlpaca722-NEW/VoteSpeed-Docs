@@ -82,7 +82,7 @@ animations:
 | `reveal` | `REVEAL_BOUNCE`, `REVEAL_TORNADO`, `REVEAL_FLAME_RING`, `REVEAL_COMPRESS`, `REVEAL_SPINNING_HEAD`, `REVEAL_SCROLL`, `REVEAL_VOID_PULL`, `REVEAL_ORBIT`, `REVEAL_STARBURST`, `REVEAL_GALAXY`, `REVEAL_BLACKHOLE` |
 | `showcase` | `SHOWCASE_STANDARD`, `SHOWCASE_HELIX`, `SHOWCASE_SMOKE`, `SHOWCASE_FLAME_SPIRAL`, `SHOWCASE_DROP`, `SHOWCASE_ROCKET`, `SHOWCASE_SUPERNOVA` |
 
-Each phase is optional. A `settings:` section under a phase is saved but currently not evaluated.
+Each phase is optional. Who sees the particles is set by `animation-visibility` and `proximity-distance` ([Crate Files](crate-files.md#animation-and-sounds)). Old files may contain a `settings:` section under a phase; it is ignored.
 
 ## Idle effects
 

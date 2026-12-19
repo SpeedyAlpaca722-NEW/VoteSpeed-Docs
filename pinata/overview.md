@@ -44,7 +44,8 @@ The mob type comes from `advanced.entity-type` (or a random type with `advanced.
 `LLAMA`, `ENDERMAN`, `CREEPER`, `SHEEP`, `PIG`, `COW`, `CHICKEN`, `RABBIT`, `SLIME`, `MAGMA_CUBE`, `WITCH`,
 `ZOMBIE`, `SKELETON`, `SPIDER`, `GUARDIAN`, `SHULKER`, `BLAZE` (`TRADER_LLAMA` is treated as `LLAMA`).
 
-> `mob.entity-type` is **not** used for spawning – use `advanced.entity-type` (or `/vote admin pinata type <type>`).
+> Set the type with `advanced.entity-type` (or `/vote admin pinata type <type>`). `mob.entity-type` from old files
+> is only read when `advanced.entity-type` is missing.
 
 The rarity (`advanced.rarity`, or random with `advanced.random-rarity: true`) multiplies the hit points:
 

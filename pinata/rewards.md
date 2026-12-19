@@ -1,6 +1,10 @@
 # Pinata Rewards
 
-Pinata rewards are lists of entries under `rewards:` in `pinata.yml`. Every command runs as a **console command**.
+Pinata rewards are lists of entries under `rewards:` in `pinata.yml`. Every command runs as a **console command**,
+or – as in the vote rewards – with a reward prefix: `[money] 100`, `[luckperms] group vip 7d`, `[tokens] 5`,
+`[crate] <name> <amount>`, `[phoenixcrate] <id> <amount>` (see [Rewards](../configuration/rewards.md)). Prefixes need a
+player, so they work in per-player entries but not in `once` entries (those run as plain console commands). The same
+applies to the commands of the `pinata-streak` milestones.
 
 ```yaml
 rewards:

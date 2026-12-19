@@ -15,7 +15,7 @@ GUI items in `gui.yml` and `shop.yml` can be custom items from resource-pack plu
 | `gui.yml` | `fill-empty`, `site-template`, `site-overrides.<site>`, `info-item`, `vote-next-button`, `lootbag-button`, `claim-button` |
 | `shop.yml` | `shop-items.<id>.custom-item`, `fill-empty` |
 
-`crates.yml` and `milestones.yml` also contain `custom-item` fields, but they are **not applied** there.
+`crates.yml` (all crate GUIs, see [Crate GUIs](../crates/gui-config.md)) works the same way. `milestones.yml` also contains `custom-item` fields, but they are **not applied** there.
 
 ```yaml
 # gui.yml

@@ -45,8 +45,8 @@ rewards:
 | `required-keys` | `1` | Keys used when this reward is chosen in a `SELECTIVE` crate |
 | `milestone-openings` | `0` | Makes this a guaranteed milestone reward ([Milestones](opening.md#milestones)); it is then excluded from the normal draw |
 | `milestone-chance` | `0.0` | Chance (%) that the milestone actually pays; 0 = always |
-| `share-with-online` | `false` | Saved, **no effect** |
-| `firework` | – | Not read; use the crate option `firework-on-win` |
+| `share-with-online` | `false` | `true` = every other player who is online gets the win commands and items too (no history entry, no win counter); a player with a full inventory gets it as a claim. Not applied when a claim is redeemed |
+| `firework` | `false` | `true` = firework at the winner when this reward is won (in addition to the crate option `firework-on-win`) |
 
 Item definitions (`display-item`, entries of `win-items`) support `material`, `display-name`, `lore`, `amount`,
 `model-data` (custom model data), `enchants` (list `NAME:LEVEL`, e.g. `MENDING:1`), `flags` (item flags) and
@@ -58,6 +58,7 @@ fit after all is dropped at the player's feet. Items with a win limit get a "won
 ## Win commands
 
 Each line is one action. Tags are not case-sensitive. Lines without a tag are console commands (`*` at the start = run as the player).
+The [reward prefixes](../configuration/rewards.md#reward-prefixes) `[money]`, `[luckperms]`, `[tokens]`, `[crate]` and `[phoenixcrate]` work here exactly like in the vote rewards (lowercase, e.g. `[money] 100`).
 
 | Action | Syntax | Example |
 |---|---|---|

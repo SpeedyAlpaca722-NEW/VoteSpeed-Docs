@@ -23,7 +23,7 @@ rewards:
 
 - The crate name/id must exist in the crate plugin.
 - The prefixes work in all vote reward sections (rules, lootbag, claims, VoteParty, lucky vote, milestones,
-  top voters, shop), but not in PinataParty rewards and crate reward commands. There use the plugin's command, e.g.
+  top voters, shop, PinataParty rewards), but not in crate reward commands. There use the plugin's command, e.g.
   `crazycrates give virtual %player% vote 1`.
 - If the plugin is missing or its hook is disabled, the console warns and the line is skipped.
 - For VoteSpeed's own crates use `crate admin key give <key> %player% <amount>` – it works everywhere because it is a

@@ -59,7 +59,7 @@ shop-items:
       - "eco give %player% 1000"
 ```
 
-The player must have both enough vote points and enough money. Without an economy plugin `money-price` is ignored.
+The player must have both enough vote points and enough money. Without an economy plugin the item cannot be bought (nothing is charged; the console warns at startup).
 
 ## Where money is used
 

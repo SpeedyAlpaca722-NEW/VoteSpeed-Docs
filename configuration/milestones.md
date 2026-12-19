@@ -70,5 +70,6 @@ slots used by pinned milestones. Fields missing in `milestone-items.<id>` fall b
 | `%click_action%` | click hint when claimable |
 | `%progress_bar%` | progress bar from `progress-bar` |
 
-`custom-model-data` works. `custom-item` is read but **not applied** in the milestones GUI (only `material` is used).
+`custom-model-data` and `custom-item` (`itemsadder:<namespace:id>`, `oraxen:<id>` or `nexo:<id>`, needs the matching
+hook in `config.yml`) are applied. If the custom item cannot be resolved, `material` is used as fallback.
 Bedrock players see a form instead of the GUI.

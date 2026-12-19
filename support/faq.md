@@ -53,7 +53,7 @@ settings, `storage`, `crates.yml`, `pinata.yml → enabled` and any proxy config
 ### Why does `[money]` do nothing in some sections?
 
 Reward prefixes (`[money]`, `[luckperms]`, `[tokens]`, `[crate]`, `[phoenixcrate]`) work in all vote reward
-sections, but not in PinataParty rewards and crate reward commands – use e.g. `eco give %player% 100` there
+sections and in PinataParty rewards, but not in crate reward commands – use e.g. `eco give %player% 100` there
 ([Rewards](../configuration/rewards.md#reward-prefixes)).
 
 ### Do offline players get their rewards?
@@ -79,8 +79,8 @@ No, it is a weight. A reward with weight 10 is twice as likely as one with 5, wh
 
 ### Some crate options do nothing
 
-A few options in crate files are read but not used. They are marked "(no effect)" in
-[Crate Files](../crates/crate-files.md) and listed in [Known Limitations](known-limitations.md).
+Options that had no effect were either implemented or removed; old files that still contain them load without errors.
+What is left is listed in [Known Limitations](known-limitations.md).
 
 ## PinataParty
 

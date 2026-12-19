@@ -52,10 +52,12 @@ cache:
 
 Player data (votes, streak, points) is kept in memory for this time to reduce queries.
 
-**Several servers on one MySQL:** the cache is per server. A server can show values that another server changed up to
-`expiry-seconds` late, and if it saves its cached copy in that time (e.g. after a vote or a shop purchase), it writes
-back the older values of the other fields. If players use the same data on several servers at the same time, set
-`cache.enabled: false` (or a small `expiry-seconds`).
+**Several servers on one MySQL:** the cache is per server, so a server can *show* values that another server changed
+up to `expiry-seconds` late. Saving is safe: VoteSpeed only writes the fields that this server changed since it loaded
+the player (counters such as votes and points as additions, e.g. `points = points + 1`), so older cached values do not
+overwrite changes made by another server. After saving, the cached copy is refreshed from the database. If an exact
+live view of the data on every server matters (e.g. shop balance checks), set `cache.enabled: false` or a small
+`expiry-seconds`.
 
 ## If the connection fails
 

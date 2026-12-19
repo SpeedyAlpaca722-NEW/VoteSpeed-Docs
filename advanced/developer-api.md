@@ -42,7 +42,7 @@ Package `de.votespeed.shared.pinata.party.api`:
 
 | Event | When | Notes |
 |---|---|---|
-| `PinataSpawnEvent` | right after a piñata entity was spawned | implements `Cancellable`, but cancelling has **no effect**; `getWrapper()` is `null` |
+| `PinataSpawnEvent` | right after a piñata entity was spawned | `Cancellable`: cancelling removes the entity and its holograms/boss bar again, no piñata is registered (no rewards, no counter). The console logs it and `/vote admin pinata spawn`/`summon` report that nothing was spawned. `getWrapper()` is `null` |
 | `PinataDieEvent` | when a piñata dies | fired by all three server JARs, just before the entity is removed |
 
 Common methods (`PinataEvent`): `getEntity()` (the `LivingEntity`), `getLocation()`, `getWrapper()`,

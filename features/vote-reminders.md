@@ -22,8 +22,7 @@ After each processed vote, every online player who has broadcasts enabled receiv
 (placeholders as in rewards: `%player%`, `%service%`, `%totalVotes%`, `%streak%`, …).
 
 - `/vote toggle` (permission `votespeed.toggle`) switches the broadcast off/on for yourself. The setting is stored.
-- There is no global switch: `effects.broadcast.enabled` in `config.yml` is not read (see
-  [Known Limitations](../support/known-limitations.md)). Players can only opt out individually.
+- There is no global switch; players opt out individually.
 
 A reward rule can additionally send its own `broadcast-message` (see [Rewards](../configuration/rewards.md)).
 
@@ -37,9 +36,9 @@ About one second after joining, VoteSpeed
 
 ## Title, action bar and sound effects
 
-`config.yml` contains an `effects` section (title, action bar, sound). **These effects are currently not played** –
-see [Known Limitations](../support/known-limitations.md). To show something to the voter today, use reward commands,
-e.g. a `title` or `playsound` console command in `rewards.yml`:
+To show a title, action bar or sound to the voter, use reward commands, e.g. a `title` or `playsound` console
+command in `rewards.yml` (the former `effects` section of `config.yml` was removed; old files still load, the
+section is ignored):
 
 ```yaml
 rewards:

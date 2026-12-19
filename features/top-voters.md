@@ -30,8 +30,8 @@ Every `reset.check-interval-minutes` (default 5) VoteSpeed checks the date in th
 The last reset dates are stored in the database, so a restart does not reset twice and a reset that was missed
 while the server was offline is done at the next check. On the very first start VoteSpeed only records today's date.
 
-> `reset.daily-reset-time` exists in `config.yml` but is **not used** – resets always happen at midnight of the
-> configured timezone. See [Known Limitations](../support/known-limitations.md).
+Resets always happen at midnight of the configured `timezone` (the old option `reset.daily-reset-time` was
+removed; it was never used and is ignored if still present).
 
 ## Automatic top-voter rewards
 

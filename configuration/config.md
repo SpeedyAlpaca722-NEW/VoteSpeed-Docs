@@ -69,7 +69,6 @@ vote-command:
 timezone: "Europe/Berlin"          # IANA id; used for streaks, resets and all displayed times
 date-format: "dd.MM.yyyy HH:mm"    # Java DateTimeFormatter pattern for displayed dates
 reset:
-  daily-reset-time: "00:00"        # not used – resets happen at midnight in `timezone`
   check-interval-minutes: 5        # how often VoteSpeed checks for a new day/week/month
 ```
 
@@ -109,19 +108,6 @@ voteparty:
 ```
 
 See [Vote Points & Shop](../features/vote-points-and-shop.md) and [VoteParty](../features/voteparty.md).
-
-## Effects
-
-```yaml
-effects:
-  broadcast: { enabled: true }
-  actionbar: { enabled: true, message: "…" }
-  title: { enabled: true, title: "…", subtitle: "…", fade-in: 10, stay: 40, fade-out: 10 }
-  sound: { enabled: true, name: "ENTITY_PLAYER_LEVELUP", volume: 1.0, pitch: 1.0 }
-```
-
-**Currently not functional** – none of these settings is applied. See
-[Reminders & Broadcasts](../features/vote-reminders.md#title-action-bar-and-sound-effects) for alternatives.
 
 ## Reminders and Discord
 

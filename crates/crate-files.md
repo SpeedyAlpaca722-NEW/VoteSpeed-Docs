@@ -4,9 +4,6 @@ Every crate is one file in `plugins/VoteSpeed/crates/`, named `<id>.yml`. `crate
 example on the first start. Create new crates with `/crate admin crate create <id>` or in the
 [editor](editor.md); both write the file for you. Reload with `/crate admin reload`.
 
-Options marked **(no effect)** are read and saved (and shown in the editor) but currently do not change anything
-in the game – see [Known Limitations](../support/known-limitations.md#options-without-effect).
-
 ## Identity
 
 ```yaml
@@ -39,6 +36,9 @@ nexo: { block-id: '' }
 itemsadder: { block-id: '' }
 ```
 
+Old files may still contain `model-engine.block-id`, `better-model.block-id`, `nexo.model-id` and
+`itemsadder.model-id`; they are ignored.
+
 | `engine` | What is shown at the crate location | Needs |
 |---|---|---|
 | `VANILLA_BLOCK` (also `BLOCK`, `SKULL`) | the block `block-material`; with `skull-texture` (Base64) a custom player head | – |
@@ -47,8 +47,6 @@ itemsadder: { block-id: '' }
 | `BETTER_MODEL` | BetterModel model `better-model.model-id` | BetterModel |
 | `NEXO` | Nexo custom block `nexo.block-id` | Nexo |
 | `ITEMSADDER` | ItemsAdder custom block `itemsadder.block-id` | ItemsAdder |
-
-`model-engine.block-id`, `better-model.block-id`, `nexo.model-id` and `itemsadder.model-id` are saved but **(no effect)**.
 
 ## Opening rules
 
@@ -60,7 +58,7 @@ itemsadder: { block-id: '' }
 | `permission` | `''` | Permission needed to open (empty = none) |
 | `open-money-cost` | `0.0` | Fee per opening (needs an economy plugin) |
 | `open-cooldown` | `0` | Seconds between two openings per player |
-| `max-concurrent-opens` | `50` | Max simultaneous openings of this crate on the server (0 = unlimited) |
+| `max-concurrent-opens` | `50` | Max opening animations of this crate running at the same time on the server |
 | `disabled-worlds` | `[]` | Worlds where the crate cannot be opened |
 | `cant-open-creative` | `false` | Block opening in creative mode |
 | `knockback-strength` | `0.5` | Pushes players back who click without a key (0 = off) |
@@ -68,18 +66,17 @@ itemsadder: { block-id: '' }
 | `right-click-action` | `OPEN` | `OPEN`, `PREVIEW` or `NOTHING` |
 | `shift-instant-open` | `false` | Sneak + open = no animation |
 | `shift-instant-open-all` | `false` | Sneak + open = open with all keys at once (max 500) |
-| `simultaneous-openings` | `true` | **(no effect)** |
-| `portable` | `false` | **(no effect)** |
+| `simultaneous-openings` | `true` | `false` = while another player's opening animation of this crate is still running, nobody else can start one (message `crate-in-use`) |
 
 Key behaviour per crate:
 
 ```yaml
 keys:
-  accepts-virtual: true     # (no effect)
+  accepts-virtual: true     # false = virtual keys are not counted or used for this crate
   accepts-physical: true    # false = physical key items are not counted for this crate
   must-hold-in-hand: false  # the player must hold a key item of this crate
-  cant-drop: false          # (no effect)
-  starting-amount: 0        # (no effect)
+  cant-drop: false          # true = physical key items of this crate cannot be dropped
+  starting-amount: 0        # keys of every linked key a player gets on their very first join
 ```
 
 ## Rewards and modes
@@ -114,8 +111,8 @@ keys:
 | `animations.intro/reveal/showcase` | Optional particle animation per phase ([Animations](animations.md#particle-phases)) |
 | `idle-effects` | Permanent particle effects at the crate ([Animations](animations.md#idle-effects)) |
 | `sounds.cycle/click/stop/no-key` | `enabled`, `sound` (namespaced key, e.g. `entity.player.levelup`), `volume`, `pitch` |
-| `show-guaranteed-in-animation` | **(no effect)** |
-| `animation-visibility`, `proximity-distance` | **(no effect)** – animations are shown to the opening player |
+| `animation-visibility` | Who sees the world animation and the particle phases: `INDIVIDUAL` (only the opening player), `ALL` (everybody in the world; world animations: everybody online) or `PROXIMITY` (players within `proximity-distance` blocks plus the opener, default). The GUI animation is always shown to the opening player only |
+| `proximity-distance` | Radius in blocks for `PROXIMITY` (default `30`) |
 
 ## Hologram and preview item
 
@@ -136,12 +133,10 @@ A line can be a plain string or a map. Map options (all optional): `text`, `type
 `text-opacity`, `view-range`, `scale-x/y/z`, `rotation-yaw/pitch/roll`, `glow-color`, `brightness-block`,
 `brightness-sky`. Without lines the hologram shows the display name.
 
-`hologram.range`, `hologram.update-interval` and `hologram.background-color` (crate level) are **(no effect)**.
+`hologram.background-color` (crate level, default `transparent`) is the background of every text-display line that has no `background-color` of its own. Old files may contain `hologram.range` and `hologram.update-interval`; they are ignored (set `view-range` per line instead).
 
-## Menus
-
-`menus.preview`, `menus.selective`, `menus.reroll`, `menus.milestone` are **(no effect)** – all crates use the
-GUIs from [`crates.yml`](gui-config.md).
+All crates use the GUIs from [`crates.yml`](gui-config.md). Old files may contain `menus.*`, `portable` and
+`show-guaranteed-in-animation`; these options do not exist any more and are ignored.
 
 ## Placing crates
 

@@ -11,7 +11,6 @@ keys:
     glowing: true
     linked-crates:
       - starter
-    rarity: ''
     priority: 0
     item:
       material: TRIPWIRE_HOOK
@@ -28,9 +27,8 @@ keys:
 | `virtual` | `true` | `true` = stored in the database, `false` = physical item |
 | `glowing` | `false` | Enchantment glint on the physical key item |
 | `linked-crates` | `[]` | Crates this key opens (in addition to the crate's own `linked-keys`) |
-| `rarity` | `''` | Saved, **no effect** |
 | `item` | – | Look of the key item: `material`, `display-name`, `lore`, `model-data`, `amount`, `enchants`, `flags`, `serialized-item` |
-| `priority` | `0` | Saved, **no effect** |
+| `priority` | `0` | Sort order: keys with a lower value come first in `/crate keys`, in messages naming the keys of a crate and when keys are used up. Equal values are sorted by id |
 
 ## Linking keys and crates
 
@@ -47,7 +45,10 @@ If a crate has **several** linked keys, one opening needs **each** of them (in t
 | Offline delivery | works | goes to the crate claim queue |
 | Full inventory | – | goes to the claim queue |
 | Shown in `/crate keys` | yes | yes (type label) |
+| Crate setting `keys.accepts-virtual: false` | not counted for that crate | – |
 | Crate setting `keys.accepts-physical: false` | – | not counted for that crate |
+| Crate setting `keys.cant-drop: true` | – | the item cannot be dropped |
+| Crate setting `keys.starting-amount: N` | N of each linked key on the player's very first join | – |
 | Crate setting `keys.must-hold-in-hand: true` | – | the key item must be in the main hand |
 
 ## Giving and taking keys

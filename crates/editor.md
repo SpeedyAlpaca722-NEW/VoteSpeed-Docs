@@ -49,9 +49,8 @@ Creating a crate with the button in the crate list asks for the type **Random** 
 
 ## Key editor
 
-Display name, virtual/physical, glowing, linked crates ("Used in Crates"), enabled, priority, rarity and the
-**key material** (material picker or an item from your inventory; name and lore as text lists). Priority and rarity
-are saved but have no effect in the game.
+Display name, virtual/physical, glowing, linked crates ("Used in Crates"), enabled, priority and the
+**key material** (material picker or an item from your inventory; name and lore as text lists).
 
 ## Pouch editor
 

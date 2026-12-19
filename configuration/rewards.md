@@ -82,8 +82,8 @@ Durations: `30d`, `12h`, `45m`, `30s` or a plain number (= hours). An invalid du
 
 Prefixes work in all vote reward sections: reward rules, external reward files, the
 [lootbag](../features/daily-lootbag.md), [vote claims](../features/vote-claims.md), `voteparty-rewards`,
-`lucky-vote`, `milestones`, `top-voter-rewards` and shop items. They do **not** work in the PinataParty
-rewards and in crate reward commands (use plain console commands there).
+`lucky-vote`, `milestones`, `top-voter-rewards`, shop items and the [PinataParty rewards](../pinata/rewards.md)
+(per-player entries) and in [crate reward commands](../crates/rewards.md#win-commands).
 
 ## Offline players
 

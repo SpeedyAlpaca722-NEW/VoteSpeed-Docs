@@ -48,13 +48,13 @@ shop-items:
 
 How a purchase works:
 
-1. If `money-price` > 0 **and** an economy is available, the player must have that much money.
+1. If `money-price` > 0, an economy must be available and the player must have that much money.
 2. `price` points are taken.
 3. The money is withdrawn (if this fails, the points are given back).
 4. `commands` run as console commands (`%player%`, `%uuid%`).
 
 Notes:
 
-- Without an economy plugin `money-price` is ignored – the item then only costs points.
+- Without an economy plugin items with a `money-price` cannot be bought (message `vote-shop-no-economy`, no points are spent; the console warns at startup).
 - Shop commands are console commands; reward prefixes such as `[money]` and `[luckperms]` work here ([Reward prefixes](../configuration/rewards.md#reward-prefixes)).
 - `enabled: false` in `shop.yml` blocks `/vote shop` and hides it from tab completion.

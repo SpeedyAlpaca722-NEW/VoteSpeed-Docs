@@ -41,9 +41,13 @@ rewards:
 | `45m` | 45 minutes |
 | `12h` | 12 hours |
 | `7d` | 7 days |
+| `1w` | 1 week (7 days) |
+| `1mo` | 1 month (30 days) |
+| `1d12h`, `1w 2d` | combinations (units in any order, spaces allowed) |
 | `48` | a plain number = hours |
 
-Anything else (for example `1w`) is treated as **24 hours**. Use `7d` for a week.
+Units are case-insensitive (`m` = minutes, `mo` = months). An invalid or zero duration (for example `1x` or `1.5h`)
+is **not** replaced by 24 hours any more: the console warns and the reward command is skipped.
 
 ## Notes
 

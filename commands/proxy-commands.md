@@ -8,8 +8,8 @@ Velocity) and a proxy-side `/vote`.
 | Command | Description |
 |---|---|
 | `/bvote` | Help |
-| `/bvote status` | Receiver active/inactive, debug state, players online, number of backend servers |
-| `/bvote reload` | Does **not** reload anything – it only tells you to restart the proxy. Config changes on the proxy always need a proxy restart. |
+| `/bvote status` | Receiver active/inactive, debug state, players online, number of backend servers, votes waiting in the [queue](../advanced/proxy-setup.md#vote-queue) |
+| `/bvote reload` | Reloads the proxy config and language file without a proxy restart. The receiver is restarted automatically if its settings (port, tokens, security …) changed. Details: [Reload](../advanced/proxy-setup.md#reload). |
 | `/bvote debug` | Toggle debug output of the proxy receiver |
 | `/bvote info` | Version, proxy type and backend servers with player counts |
 

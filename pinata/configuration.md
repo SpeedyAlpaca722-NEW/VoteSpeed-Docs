@@ -2,7 +2,7 @@
 
 Reload with `/vote admin pinata reload` (`/vote admin reload` does not reload `pinata.yml`).
 
-Options marked **(no effect)** are present in the default file but are not read by the plugin – see
+Options marked **(no effect)** are not read by the plugin – see
 [Known Limitations](../support/known-limitations.md#options-without-effect).
 
 ## General
@@ -30,12 +30,12 @@ mob:
   llama:
     carpet: true
     carpet-type: RAINBOW             # RAINBOW (cycling) or a carpet material, e.g. RED_CARPET
-  entity-type: TRADER_LLAMA          # (no effect) – use advanced.entity-type
-  name-visible: true                 # (no effect)
+  name-visible: false                # true = name tag always visible (overlaps the holograms), false = only when aiming at it
   # llama.color, llama.chest         # (no effect)
+  # entity-type                      # only read as a fallback when advanced.entity-type is missing (old configs)
 
 advanced:
-  entity-type: LLAMA     # the spawned mob type (see Overview)
+  entity-type: LLAMA     # the spawned mob type (see Overview); `mob.entity-type` is only a fallback alias
   random-type: false
   rarity: COMMON         # COMMON, UNCOMMON, RARE, EPIC, LEGENDARY, MYTHIC
   random-rarity: false
@@ -220,7 +220,26 @@ pinata-streak:
 The streak counts how often the same player destroyed (last hit) piñatas in a row. It ends when somebody else
 destroys one.
 
-## Sections without effect
+## Worlds, holograms and damage numbers
 
-`world-whitelist`, `hologram`, `damage-numbers`, `pig-hunt`, `party-mode`, `shop` and `leaderboard` are in the
-default file but are not used by the plugin.
+```yaml
+world-whitelist:          # piñatas only spawn in these worlds – also for commands and the admin GUI
+  enabled: false
+  worlds: ["world", "world_nether"]
+
+hologram:                 # rainbow title and remaining hits above the piñata
+  enabled: true           # false = no holograms (boss bar and name still work)
+
+damage-numbers:           # floating "-1" at the piñata on every hit
+  enabled: true
+  offset-y: 2.0           # height above the piñata's feet
+  duration-ticks: 20      # 20 = 1 second
+  animation: true         # float upwards
+```
+
+With an active whitelist a spawn in another world is skipped (console message); `/vote admin pinata spawn` and
+`summon` then report that the piñata could not be spawned.
+
+> Older files may still contain the sections `pig-hunt`, `party-mode`, `shop` and `leaderboard` and the
+> `hologram` options `type`, `background`, `offset-y`, `name-format`, `always-visible`. They never had an effect, were
+> removed from the default file and are ignored when present. `/vote admin pinata party` works without any config.

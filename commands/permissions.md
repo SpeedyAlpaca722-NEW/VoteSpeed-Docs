@@ -21,7 +21,6 @@ The permissions are the same on Paper, Spigot and Folia.
 | `votespeed.crate.history` | `/crate history` (if enabled in `crate-history.yml`) |
 | `votespeed.crate.winners` | `/crate winners` (if enabled in `crate-winners.yml`) |
 | `votespeed.pinata.hit` | hit piñatas – only checked if `hit-engine.hit-permission.enabled: true` |
-| `votespeed.crate` | declared, currently not checked anywhere |
 
 Crate opening, `/crate list`, `/crate preview`, `/crate keys` and `/crate claim` need no permission. A single crate
 or pouch can require one with its own `permission:` option.
