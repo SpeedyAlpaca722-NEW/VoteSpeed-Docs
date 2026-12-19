@@ -63,6 +63,16 @@ backup:
 
 See [Backups](../features/backup.md). `/vote admin reload` applies changes.
 
+## Vote log
+
+```yaml
+vote-log:
+  enabled: true
+  keep-days: 90          # older entries are deleted automatically, 0 = keep forever
+```
+
+See [Vote Log](../features/vote-log.md). `/vote admin reload` applies changes.
+
 ## Votes
 
 ```yaml
