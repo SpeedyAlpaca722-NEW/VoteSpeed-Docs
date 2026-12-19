@@ -49,6 +49,7 @@ Always run the dry run first and read the report. The import runs in the backgro
 | Day streak, best day streak, last streak update | Current streak, best streak, streak date (in your VoteSpeed time zone) |
 | Last vote time per site | Last vote time per site, so vote cooldowns carry over |
 | Broadcasts switched off | Broadcasts switched off |
+| Hidden from the top list (`TopVoterIgnore`) | Hidden from the top lists, see [Hiding Players](hide-from-top.md) |
 
 VotingPlugin only stores *when* a player last voted on a site, not how often. The per-site counters in VoteSpeed
 therefore start at 0. The player's total is still correct.
@@ -68,7 +69,6 @@ The report lists these with real numbers from your data:
 
 - Pending offline votes and stored offline rewards
 - Vote party contributions
-- Players hidden from the top list (`TopVoterIgnore`)
 - Highest and last day/week/month totals, week and month streaks, vote shop limits, reminders, milestone limits,
   per-server points and the vote log
 
