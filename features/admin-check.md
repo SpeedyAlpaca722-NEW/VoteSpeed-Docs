@@ -7,7 +7,7 @@ It only reads. It sends no vote, changes no data and shows no tokens, passwords 
 
 | Area | What you get |
 |------|--------------|
-| Receiver | Is it listening, on which port (and whether that is not the configured one), is `receiver.host` local only, is a token still `CHANGE_ME`, is the IP whitelist on |
+| Receiver | Is it listening, on which port (and whether that is not the configured one), is `receiver.host` local only, is a token still `CHANGE_ME` |
 | Local test | VoteSpeed connects to its own receiver over loopback and reads the Votifier greeting. No vote is sent. |
 | Traffic | Votes received and rejected since the last start, and how long ago the last one was |
 | Sites | No sites, no `voteUrl`, duplicate `serviceName`, `cooldown-hours` of 0 |
