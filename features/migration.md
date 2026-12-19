@@ -12,6 +12,21 @@ exactly what is left to set up by hand.
   converted by an older VotingPlugin version first. PostgreSQL is not supported.
 - VoteSpeed never writes to VotingPlugin's database or files.
 
+## What is read
+
+Only from `plugins/VotingPlugin`, and only read, never changed:
+
+| File | Used for |
+|---|---|
+| `Config.yml` | Storage type (SQLite or MySQL), MySQL connection (`Database`, or the older `MySQL` section), table prefix and name, `UseMonthDateTotalsAsPrimaryTotal` |
+| `BungeeSettings.yml` | `PerServerPoints` and `Server`, to find the right points column |
+| `Users.db` or the MySQL table | The player data |
+| `VoteSites.yml` | Sites, service names, links, cooldowns and rewards, for the site list and the report |
+| `SpecialRewards.yml` | Which special rewards are set up, for the report |
+| `Shop.yml`, `Rewards/` | Only counted and named in the report |
+
+The MySQL password is only used to connect. It is never written to the report, the chat or the console.
+
 ## Commands
 
 All need `votespeed.admin` and work from the console.
@@ -75,6 +90,7 @@ feature to rebuild it with (milestones, vote party, streak rules, top voter rewa
 
 ## Tested with
 
-Automated tests use a database built to match VotingPlugin's table layout, and the commands were run on Paper, Spigot
-and Folia against such a database. A real VotingPlugin installation and MySQL were not available for testing, so
-send us the report if something in your data looks wrong.
+Automated tests use a database built to match VotingPlugin's table layout. The commands were also run on Paper, Spigot
+and Folia against the files and the SQLite database that VotingPlugin 7.2 (build 2498) created itself; its database
+file was not changed by the read. VotingPlugin on MySQL could not be tested. Send us the report if something in your
+data looks wrong.
