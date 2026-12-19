@@ -76,6 +76,7 @@
 * [Proxy Setup (BungeeCord / Velocity)](advanced/proxy-setup.md)
 * [Bedrock Support (Geyser / Floodgate)](advanced/bedrock-support.md)
 * [Database (SQLite / MySQL)](advanced/database.md)
+* [Backups and Moving the Database](features/backup.md)
 * [External Reward Files](advanced/external-rewards.md)
 * [Placeholders Reference](advanced/placeholders-reference.md)
 * [Usage Statistics (bStats)](advanced/statistics.md)

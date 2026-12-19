@@ -52,6 +52,17 @@ storage:
 
 See [Database](../advanced/database.md). If the database cannot be opened, VoteSpeed disables itself.
 
+## Backup
+
+```yaml
+backup:
+  enabled: true
+  interval-hours: 24     # time between automatic backups
+  keep: 7                # automatic backups to keep (manual ones are never deleted)
+```
+
+See [Backups](../features/backup.md). `/vote admin reload` applies changes.
+
 ## Votes
 
 ```yaml

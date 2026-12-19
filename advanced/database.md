@@ -3,6 +3,8 @@
 VoteSpeed stores votes, statistics, points, vote claims, virtual keys, crate openings, crate claims, history and
 milestones in a database. Tables are created automatically.
 
+See [Backups](../features/backup.md) for backups, restoring and moving between SQLite and MySQL.
+
 ## SQLite (default)
 
 ```yaml
