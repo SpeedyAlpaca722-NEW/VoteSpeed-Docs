@@ -80,6 +80,7 @@
 * [Migrating from VotingPlugin](features/migration.md)
 * [Health Check](features/admin-check.md)
 * [Hiding Players from Top Lists](features/hide-from-top.md)
+* [Vote Log](features/vote-log.md)
 * [External Reward Files](advanced/external-rewards.md)
 * [Placeholders Reference](advanced/placeholders-reference.md)
 * [Usage Statistics (bStats)](advanced/statistics.md)

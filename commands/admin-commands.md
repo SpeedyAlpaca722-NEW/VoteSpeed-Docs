@@ -9,6 +9,7 @@ All `/vote admin` commands need `votespeed.admin` (default: OP) and work from th
 | `/vote admin debug` | Toggles debug output (same as `receiver.debug`, not saved) |
 | `/vote admin debug report` | Writes `debug-report.txt` into the plugin folder (versions, modes, on/off switches, no secrets or player data), see [Debug Mode](../support/debug.md) |
 | `/vote admin top <ignore\|unignore\|list> [player]` | Hides players from the vote top lists and top-voter rewards, see [Hiding Players](../features/hide-from-top.md) |
+| `/vote admin log [player] [count]` | Shows what happened to the latest votes (counted, ignored, failed), see [Vote Log](../features/vote-log.md) |
 | `/vote admin check` | Checks receiver, sites, database and backups and says what to fix, see [Health Check](../features/admin-check.md) |
 | `/vote admin backup <create\|list\|restore>` | Backs up and restores the database (all data or one player), see [Backups](../features/backup.md) |
 | `/vote admin migrate votingplugin [confirm]` | Imports players, streaks and site times from VotingPlugin (dry run without `confirm`), see [Migration](../features/migration.md) |
