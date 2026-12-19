@@ -18,11 +18,11 @@ same port.
 
 | Server software | JAR |
 |---|---|
-| Paper (and forks that keep the Paper API) | `VoteSpeed-Bukkit-1.0.1.jar` |
-| Spigot / CraftBukkit | `VoteSpeed-Spigot-1.0.1.jar` |
-| Folia | `VoteSpeed-Folia-1.0.1.jar` |
-| BungeeCord (proxy only) | `VoteSpeed-Bungee-1.0.1.jar` |
-| Velocity (proxy only) | `VoteSpeed-Velocity-1.0.1.jar` |
+| Paper (and forks that keep the Paper API) | `VoteSpeed-Bukkit-2.0.0.jar` |
+| Spigot / CraftBukkit | `VoteSpeed-Spigot-2.0.0.jar` |
+| Folia | `VoteSpeed-Folia-2.0.0.jar` |
+| BungeeCord (proxy only) | `VoteSpeed-Bungee-2.0.0.jar` |
+| Velocity (proxy only) | `VoteSpeed-Velocity-2.0.0.jar` |
 
 Downloads: [GitHub releases](https://github.com/SpeedyAlpaca722-NEW/VoteSpeed/releases). Details in
 [Choosing Your JAR](choosing-your-jar.md).

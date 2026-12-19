@@ -33,6 +33,7 @@ describes working behaviour.
 - **Player cache** with several servers on one MySQL can write back older values ([Database](../advanced/database.md#cache)).
 - **Bedrock forms** need the Floodgate API; with only Geyser on the server, forms are detected but cannot be sent
   ([Bedrock](../advanced/bedrock-support.md#troubleshooting)).
+- **Folia:** the piñata glow colour is not applied, because Folia has no scoreboard teams. The piñata still glows.
 - **Developer events:** cancelling `PinataSpawnEvent` has no effect ([Developer API](../advanced/developer-api.md)).
 - **Manual double-rewards events** (`/vote admin double on`) end on a restart.
 - **`/vote admin reset all`** has no confirmation.

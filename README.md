@@ -3,7 +3,7 @@
 All-in-one vote plugin for Minecraft servers: built-in vote receiver, rewards, points shop, streaks, VoteParty, crates and the PinataParty event. No Votifier or NuVotifier needed.
 
 <div class="chips">
-<span class="chip accent">Latest v1.0.1</span><span class="chip">Minecraft 1.21+</span><span class="chip">Java 21</span><span class="chip">Paper</span><span class="chip">Folia</span><span class="chip">Spigot</span><span class="chip">BungeeCord</span><span class="chip">Velocity</span>
+<span class="chip accent">Latest v2.0.0</span><span class="chip">Minecraft 1.21+</span><span class="chip">Java 21</span><span class="chip">Paper</span><span class="chip">Folia</span><span class="chip">Spigot</span><span class="chip">BungeeCord</span><span class="chip">Velocity</span>
 </div>
 
 <div class="btns">

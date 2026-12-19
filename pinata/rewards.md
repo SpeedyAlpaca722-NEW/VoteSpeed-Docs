@@ -16,7 +16,7 @@ rewards:
     - chance: 100.0
       once: true
       commands:
-        - "broadcast &dThe piñata was destroyed!"
+        - "tellraw @a {\"text\":\"The piñata was destroyed!\",\"color\":\"light_purple\"}"
     - chance: 100.0
       commands:
         - "give %player% diamond 12"
