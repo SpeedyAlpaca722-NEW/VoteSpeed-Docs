@@ -85,4 +85,5 @@
 
 * [FAQ](support/faq.md)
 * [Troubleshooting](support/troubleshooting.md)
+* [Debug Mode](support/debug.md)
 * [Known Limitations](support/known-limitations.md)

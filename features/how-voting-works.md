@@ -68,4 +68,4 @@ in `/vote milestones`.
 ## Testing
 
 - `/vote admin simulate <player> <site>` runs the full pipeline without network (player must have joined before).
-- `receiver.debug: true` (or `/vote admin debug`) logs incoming connections and packets.
+- `receiver.debug: true` (or `/vote admin debug`) logs incoming connections and packets, see [Debug Mode](../support/debug.md).

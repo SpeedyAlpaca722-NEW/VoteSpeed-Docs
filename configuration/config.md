@@ -18,7 +18,7 @@ receiver:
   port: 8192               # vote sites connect here; a negative value disables the receiver
   auto-port-finder: true   # if the port is taken, try the next 9 ports
   disable-v1-protocol: false
-  debug: false             # log every connection/vote in detail
+  debug: false             # debug mode: [DEBUG] lines, every connection/vote in detail (see Debug Mode)
   tokens:
     default: "CHANGE_ME"   # v2 token; CHANGE_ME or empty → a random token is generated and saved
 ```

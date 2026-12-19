@@ -6,7 +6,8 @@ All `/vote admin` commands need `votespeed.admin` (default: OP) and work from th
 |---|---|
 | `/vote admin` / `… help` | Admin help |
 | `/vote admin reload` | Reloads `config.yml`, language, `rewards.yml` (+ external files), `sites.yml`, `gui.yml`, `shop.yml`, `milestones.yml`, milestones and top-voter rewards. Does **not** reload `pinata.yml` or crate files. |
-| `/vote admin debug` | Toggles receiver debug output (same as `receiver.debug`, not saved) |
+| `/vote admin debug` | Toggles debug output (same as `receiver.debug`, not saved) |
+| `/vote admin debug report` | Writes `debug-report.txt` into the plugin folder (versions, modes, on/off switches, no secrets or player data), see [Debug Mode](../support/debug.md) |
 | `/vote admin simulate <player> <service>` | Processes a test vote exactly like a real one (rewards, statistics, VoteParty, pinata counter …). The player must have joined the server before. |
 | `/vote admin points <set\|add\|remove> <player> <amount>` | Change vote points |
 | `/vote admin votes <set\|add\|remove> <player> <amount>` | Change total votes |
