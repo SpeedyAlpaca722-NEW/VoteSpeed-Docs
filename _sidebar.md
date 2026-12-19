@@ -68,7 +68,7 @@
   - [Database (SQLite / MySQL)](advanced/database.md)
   - [External Reward Files](advanced/external-rewards.md)
   - [Placeholders Reference](advanced/placeholders-reference.md)
-  - [Anonymous Usage Statistics](advanced/statistics.md)
+  - [Usage Statistics (bStats)](advanced/statistics.md)
   - [Developer API (Events)](advanced/developer-api.md)
 
 - **Support**

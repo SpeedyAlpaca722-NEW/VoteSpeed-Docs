@@ -154,21 +154,6 @@ bedrock-forms:
 
 See [Bedrock Support](../advanced/bedrock-support.md).
 
-## Usage statistics
-
-```yaml
-statistics:
-  enabled: true
-  interval-minutes: 5
-  share-address: false
-  name: ""
-  address: ""
-  max-players: 0
-```
-
-Anonymous server count for the plugin developer, on by default. See [Anonymous Usage Statistics](../advanced/statistics.md)
-for what is sent and how to turn it off.
-
 ## Bonus events
 
 ```yaml
