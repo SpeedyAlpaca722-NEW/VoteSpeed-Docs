@@ -38,7 +38,6 @@ forwarding:
   enabled: true
   method: "player"                # "player" or "all"
   channel: "votespeed:vote"
-  proxy-processing: false
   secret: "a-long-random-text"    # same value on every backend
   queue:                          # votes that cannot be delivered yet, see "Vote queue" below
     enabled: true
@@ -70,7 +69,6 @@ receiver.token.default=CHANGE_ME
 forwarding.enabled=true
 forwarding.method=player
 forwarding.channel=votespeed\:vote
-forwarding.proxy-processing=false
 forwarding.secret=a-long-random-text
 forwarding.queue.enabled=true
 forwarding.queue.max-per-server=500
@@ -97,7 +95,6 @@ Proxy config changes are applied with **`/bvote reload`** (no proxy restart need
 |---|---|
 | `forwarding.method: player` | The vote goes to the server the player is on. If the player is offline: to one backend (with `gamemodes`) or to all backends. |
 | `forwarding.method: all` | Every vote goes to every backend. Only useful if each backend has its **own** database. |
-| `forwarding.proxy-processing` | Reserved, currently has **no effect**: the proxy never processes votes itself. Leave it `false`. |
 | `forwarding.secret` | Shared secret. Forwarded votes are signed; backends with the same secret accept only signed, fresh votes and reject a repeated signature. |
 | `forwarding.queue.*` | Queue for votes that cannot be delivered yet (see [Vote queue](#vote-queue)). |
 | `forwarding.gamemodes` | Map backend server name → gamemode (see below). |
