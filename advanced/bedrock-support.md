@@ -26,16 +26,14 @@ bedrock-forms:
 | `/vote shop` | point balance, one button per item, confirm dialog (`shop-confirm-dialog`) |
 | `/vote milestones` | list of milestones, claimable ones can be claimed |
 | `/crate` | one button per crate with keys and mode; a click opens the preview |
-| crate and pouch preview | rewards with rarity, chance and limits as text (first 40), back and close buttons |
 | `/crate keys` | all your keys as a text list |
 | `/crate claim` | one button per open claim, "claim all" with a confirmation |
 | `/crate history` | page text with previous/next, crate filter; admins open an entry for details and can copy it |
 | `/crate winners` | page text with previous/next and filters for period, rarity and source |
 | mass open | one button per amount plus "open all", with the status (not enough keys, cost) |
 | reroll | keep the reward or roll again (closing the form keeps the reward) |
-| selective crates | one button per reward with the key cost, paged |
 
-Not forms: the crate editor and the piñata admin GUI (admin menus), and the crate opening animations. Geyser shows
+Not forms: the crate and pouch preview, the reward choice of selective crates, the crate editor and the piñata admin GUI (admin menus), and the crate opening animations. Geyser shows
 those as normal inventories. Hex colours in names become grey in forms because Bedrock has no hex colours.
 
 ## Detection
