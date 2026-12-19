@@ -48,7 +48,6 @@ forwarding:
 security:
   rate-limit: { enabled: true, max-per-minute: 20, burst-size: 5 }
   ip-whitelist: { enabled: false, ips: [] }     # e.g. ["192.168.1.*", "10.0.0.0/24"]
-  replay-protection: { enabled: true, window-seconds: 60 }
   max-concurrent-connections: 50
   connection-timeout-seconds: 10
 admin-players: []
@@ -83,8 +82,6 @@ security.rate-limit.max-per-minute=20
 security.rate-limit.burst-size=5
 security.ip-whitelist.enabled=false
 security.ip-whitelist.ips=192.168.1.*,10.0.0.0/24
-security.replay-protection.enabled=true
-security.replay-protection.window-seconds=60
 security.max-concurrent-connections=50
 security.connection-timeout-seconds=10
 admin-players=
@@ -104,7 +101,7 @@ Proxy config changes are applied with **`/bvote reload`** (no proxy restart need
 | `forwarding.secret` | Shared secret. Forwarded votes are signed; backends with the same secret accept only signed, fresh votes and reject a repeated signature. |
 | `forwarding.queue.*` | Queue for votes that cannot be delivered yet (see [Vote queue](#vote-queue)). |
 | `forwarding.gamemodes` | Map backend server name → gamemode (see below). |
-| `security.*` | Rate limit per IP, optional IP whitelist (wildcards and CIDR), connection limits. `security.replay-protection.*` is read but currently **not applied** to incoming votes. |
+| `security.*` | Rate limit per IP, optional IP whitelist (wildcards and CIDR), connection limits. |
 | `admin-players` | Names that may use `/bvote` ([Proxy Commands](../commands/proxy-commands.md)). |
 
 ## Step 3 – Configure every backend
