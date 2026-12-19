@@ -9,6 +9,7 @@ All `/vote admin` commands need `votespeed.admin` (default: OP) and work from th
 | `/vote admin debug` | Toggles debug output (same as `receiver.debug`, not saved) |
 | `/vote admin debug report` | Writes `debug-report.txt` into the plugin folder (versions, modes, on/off switches, no secrets or player data), see [Debug Mode](../support/debug.md) |
 | `/vote admin backup <create\|list\|restore>` | Backs up and restores the database (all data or one player), see [Backups](../features/backup.md) |
+| `/vote admin migrate votingplugin [confirm]` | Imports players, streaks and site times from VotingPlugin (dry run without `confirm`), see [Migration](../features/migration.md) |
 | `/vote admin simulate <player> <service>` | Processes a test vote exactly like a real one (rewards, statistics, VoteParty, pinata counter …). The player must have joined the server before. |
 | `/vote admin points <set\|add\|remove> <player> <amount>` | Change vote points |
 | `/vote admin votes <set\|add\|remove> <player> <amount>` | Change total votes |
