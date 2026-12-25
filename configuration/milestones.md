@@ -4,6 +4,8 @@
 (id, required votes, commands, messages) are defined in `rewards.yml` – see [Milestones](../features/milestones.md).
 Reload with `/vote admin reload`.
 
+![The milestones GUI and the tooltip of one milestone](../assets/img/milestones-gui.png)
+
 ```yaml
 enabled: true                 # false = the milestones GUI is disabled
 

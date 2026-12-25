@@ -33,6 +33,8 @@ list-gui:
 
 ## The GUIs
 
+![The crate list (/crate)](../assets/img/crate-list.jpg)
+
 | Section | Opened by | Extra options |
 |---|---|---|
 | `list-gui` | `/crate`, `/crate list` | – |

@@ -24,6 +24,8 @@ into the claim queue.
 
 ## GUI opening styles
 
+![The opening style SCROLL](../assets/img/crate-opening-gui.jpg)
+
 `open-style` accepts one of these 33 styles:
 
 `STANDARD`, `SCROLL`, `HIGHLIGHT`, `GRID_PICK`, `SLOT_MACHINE`, `ROULETTE`, `WHEEL`, `SHUFFLE`, `CARD_PICK`,
@@ -41,6 +43,8 @@ world animations now – see below).
 Pouches use the same styles.
 
 ## World animations
+
+![World animations in the editor](../assets/img/animation-picker.png)
 
 ```yaml
 world-animation: BLACK_HOLE

@@ -16,6 +16,8 @@ A backup contains player names and UUIDs but no tokens, keys or passwords. Keep 
 
 ## Commands
 
+![Output of /vote admin backup list](../assets/img/backup-list.jpg)
+
 All need `votespeed.admin` and work from the console.
 
 | Command | Description |

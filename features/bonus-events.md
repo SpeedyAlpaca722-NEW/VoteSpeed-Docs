@@ -62,6 +62,8 @@ the next day).
 
 ### Manual events
 
+![Double rewards turned on by hand](../assets/img/double-rewards.jpg)
+
 ```
 /vote admin double on [minutes] [multiplier]   # default 60 minutes, multiplier 2.0
 /vote admin double off

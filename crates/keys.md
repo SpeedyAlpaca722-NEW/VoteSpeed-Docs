@@ -2,6 +2,8 @@
 
 Keys are defined in `plugins/VoteSpeed/crate-keys.yml`. On the first start the key `starter_key` is created.
 
+![A key in /crate keys](../assets/img/crate-keys.jpg)
+
 ```yaml
 keys:
   starter_key:

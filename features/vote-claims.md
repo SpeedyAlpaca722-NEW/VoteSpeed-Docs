@@ -4,6 +4,8 @@ By default a vote reward is paid out **instantly**. With the claim system, the r
 player collects it with `/vote claim` or the **Claim button** in the Vote GUI. Every reward can be collected
 **only once** and in **only one gamemode** - even when several servers share one database.
 
+![The claim button in the Vote GUI](../assets/img/vote-gui-claim.jpg)
+
 ## Claim mode
 
 ```yaml
@@ -22,6 +24,8 @@ pays out all open claims at once. `/vote next` shows the latest rewards and wher
 
 If a claim cannot be stored (for example the database is down), the reward is paid out instantly instead of being lost.
 If a payout breaks halfway, the remaining commands are moved to the offline queue - commands that already ran never run twice.
+
+![/vote claim pays out all stored rewards at once](../assets/img/vote-claim-chat.jpg)
 
 ## Gamemodes
 

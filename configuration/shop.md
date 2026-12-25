@@ -4,6 +4,8 @@ The vote shop lets players exchange their vote points for items, commands, or ot
 
 **Location:** `plugins/VoteSpeed/shop.yml`
 
+![A shop item with price and balance](../assets/img/shop-item.jpg)
+
 ## Enable / Disable
 
 ```yaml

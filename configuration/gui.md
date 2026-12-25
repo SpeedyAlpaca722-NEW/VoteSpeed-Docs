@@ -4,6 +4,8 @@ The Vote GUI is a chest inventory where players can see all vote sites and click
 
 **Location:** `plugins/VoteSpeed/gui.yml`
 
+![A vote site in the Vote GUI, still on cooldown](../assets/img/vote-gui-site.jpg)
+
 ## Enable / Disable
 
 ```yaml

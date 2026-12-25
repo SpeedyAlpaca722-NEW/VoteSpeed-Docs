@@ -16,6 +16,8 @@ A reminder is only sent to players who can vote on at least one site right now (
 [`sites.yml`](../configuration/sites.md) is over). The messages are `vote-reminder-login` and
 `vote-reminder-periodic` in the language file; `%count%` is the number of available sites.
 
+![/vote next shows where a player can vote now](../assets/img/vote-next.jpg)
+
 ## Vote broadcast
 
 After each processed vote, every online player who has broadcasts enabled receives the `vote-broadcast` message

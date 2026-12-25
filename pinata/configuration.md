@@ -38,6 +38,8 @@ advanced:
 
 ## Boss bar and countdown
 
+![Two piñatas, each with its own boss bar](../assets/img/pinata-bossbar.jpg)
+
 ```yaml
 bossbar:
   enabled: true

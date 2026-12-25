@@ -3,6 +3,8 @@
 A streak counts **consecutive calendar days** on which a player voted at least once. The day is determined in the
 `timezone` from `config.yml`.
 
+![Output of /vote stats with the current and the best streak](../assets/img/vote-stats.jpg)
+
 | Situation at the time of a vote | Streak |
 |---|---|
 | First vote ever | 1 |

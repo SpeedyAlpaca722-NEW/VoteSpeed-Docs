@@ -43,6 +43,8 @@ messages always run on the main thread (Folia: on the player's region).
 
 ## 4. Rewards and follow-ups (in this order)
 
+![Messages of one vote in the chat](../assets/img/vote-chat.jpg)
+
 1. **Reward rules** from `rewards.yml` – every matching rule, then the `default` rule ([Rewards](../configuration/rewards.md))
 2. **Daily lootbag** item ([Daily Lootbag](daily-lootbag.md))
 3. **Bonus points** from vote combo / double rewards ([Bonus Events](bonus-events.md))

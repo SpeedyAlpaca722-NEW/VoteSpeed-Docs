@@ -4,6 +4,8 @@ Main command `/crate`, alias `/crates`.
 
 ## Player commands
 
+![Output of /crate help, with the history and the winners list turned on](../assets/img/crate-help.jpg)
+
 Player crate commands need no permission except where noted. With `crates.yml → enabled: false` they are blocked.
 
 | Command | Permission | Description |

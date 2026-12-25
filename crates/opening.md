@@ -34,6 +34,8 @@ as a crate claim and delivered on the next join or via `/crate claim`.
 
 ## Preview
 
+![The preview with the rarity of a reward](../assets/img/crate-preview.jpg)
+
 `/crate preview <id>` or the preview click shows all rewards with their chance and rarity. Players need
 `votespeed.crate.preview.disabled` to preview disabled crates.
 

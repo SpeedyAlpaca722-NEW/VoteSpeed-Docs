@@ -4,6 +4,8 @@ All admin commands need `votespeed.admin.pinata` (included in `votespeed.admin`,
 the pinata system is active: it is started at server start if `pinata.yml` has `enabled: true`. After switching
 `enabled` from `false` to `true`, **restart** the server.
 
+![The admin GUI (/vote admin pinata gui)](../assets/img/pinata-admin-gui.jpg)
+
 | Command | Description |
 |---|---|
 | `/vote admin pinata` / `… help` | Help |

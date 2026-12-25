@@ -10,6 +10,8 @@ one command tells you why.
 
 Permission: `votespeed.admin`. The name must be the one the vote site sends.
 
+![The vote log with one vote that came too soon](../assets/img/vote-log.jpg)
+
 ## Results
 
 | Result | Meaning |

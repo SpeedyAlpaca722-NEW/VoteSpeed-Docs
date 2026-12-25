@@ -4,6 +4,8 @@ Every crate is one file in `plugins/VoteSpeed/crates/`, named `<id>.yml`. `crate
 example on the first start. Create new crates with `/crate admin crate create <id>` or in the
 [editor](editor.md); both write the file for you. Reload with `/crate admin reload`.
 
+![A placed crate with its hologram](../assets/img/crate-placed.jpg)
+
 ## Identity
 
 ```yaml

@@ -4,6 +4,8 @@ All player permissions are granted to everyone by default (see [Permissions](per
 
 ## /vote
 
+![Output of /vote help](../assets/img/command-help.jpg)
+
 | Command | Permission | Description |
 |---|---|---|
 | `/vote` | `votespeed.vote` | Opens the vote GUI (if `vote-command.open-gui: true`, `gui.yml enabled` and `votespeed.gui`), otherwise sends clickable vote links. Bedrock players get a form. |

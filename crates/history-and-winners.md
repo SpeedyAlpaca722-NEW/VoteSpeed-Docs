@@ -49,6 +49,8 @@ Sources: `BLOCK` (normal opening), `INSTANT`, `INSTANT_ALL`, `MASS_OPEN`, `SELEC
 
 ## Winners list – `crate-winners.yml`
 
+![The winners list](../assets/img/crate-winners.jpg)
+
 A server-wide list of the latest wins: `/crate winners` (permission `votespeed.crate.winners`, default everyone).
 
 ```yaml

@@ -5,6 +5,8 @@
 Every vote draws **one item** from a list that the player has **not received yet today**. The day changes at midnight in
 the configured `timezone` (`config.yml`). With a shared database this works across servers as well.
 
+![The lootbag preview in the Vote GUI](../assets/img/vote-gui-lootbag.jpg)
+
 ```yaml
 # rewards.yml
 lootbag:

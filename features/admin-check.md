@@ -3,6 +3,8 @@
 `/vote admin check` (permission `votespeed.admin`) checks in a few seconds whether voting can work and tells you what to fix.
 It only reads. It sends no vote, changes no data and shows no tokens, passwords or keys.
 
+![Part of the output of /vote admin check](../assets/img/admin-check.jpg)
+
 ## What is checked
 
 | Area | What you get |

@@ -3,6 +3,8 @@
 Rewards are defined inside the crate file (`crates/<id>.yml`) under `rewards:` – pouches use exactly the same
 format ([Pouches](pouches.md)).
 
+![The rewards of a crate in the editor](../assets/img/crate-rewards-editor.jpg)
+
 ```yaml
 rewards:
   diamonds:

@@ -4,6 +4,8 @@ A pouch is an item that players open by **right-clicking** it – no crate block
 the rewards (preview). Pouches are defined in `plugins/VoteSpeed/crate-pouches.yml`; the example `starter_pouch` is
 only created on a fresh install.
 
+![The pouch item, its preview and a finished opening](../assets/img/pouches.png)
+
 ```yaml
 pouches:
   starter_pouch:
