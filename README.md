@@ -12,7 +12,7 @@ All-in-one vote plugin for Minecraft servers: built-in vote receiver, rewards, p
 <a class="btn" href="#/support/troubleshooting">Troubleshooting</a>
 </div>
 
-![VoteSpeed overview](assets/img/hero.png)
+![VoteSpeed: voting, crates and PinataParty in one plugin](assets/img/hero.jpg)
 
 ## At a glance
 

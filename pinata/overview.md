@@ -3,7 +3,7 @@
 PinataParty spawns a mob (the "piñata") that players hit for rewards. It runs around, dodges, jumps and uses
 abilities; when it has taken enough hits it bursts and rewards everybody who hit it.
 
-![The PinataParty event](../assets/img/pinata-event.png)
+![Players hitting the piñata](../assets/img/pinata-event.jpg)
 
 Everything is configured in `plugins/VoteSpeed/pinata.yml` ([Configuration](configuration.md),
 [Rewards](rewards.md)). Admin commands: [Pinata Commands](commands.md).

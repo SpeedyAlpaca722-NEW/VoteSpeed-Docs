@@ -2,7 +2,7 @@
 
 VoteSpeed can post a message to Discord for every processed vote. It picks **one** provider at startup:
 
-![A vote message in Discord](../assets/img/discord-message.png)
+![Vote messages in Discord with the default text (illustration)](../assets/img/discord-message.png)
 
 1. **DiscordSRV** – if DiscordSRV is installed and `hooks.discordsrv.enabled: true`
 2. **Webhook** – otherwise, if `discord.enabled: true` and a real webhook URL is set

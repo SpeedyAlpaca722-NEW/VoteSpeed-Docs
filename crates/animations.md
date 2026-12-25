@@ -2,7 +2,7 @@
 
 A crate can use three kinds of visuals. They are set per crate (in the file or in the [editor](editor.md)).
 
-![A world animation](../assets/img/crate-animation.png)
+![The world animation Volcanic Eruption](../assets/img/crate-animation.jpg)
 
 | Kind | Key | Where it plays |
 |---|---|---|

@@ -3,7 +3,7 @@
 Bedrock players (via [Geyser](https://geysermc.org/)) get native Bedrock **forms** instead of chest GUIs for the most
 important menus.
 
-![The vote form for Bedrock players](../assets/img/bedrock-form.png)
+![The milestones form for Bedrock players (illustration)](../assets/img/bedrock-form.png)
 
 ## Requirements
 

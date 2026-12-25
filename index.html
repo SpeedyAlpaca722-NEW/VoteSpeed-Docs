@@ -285,14 +285,11 @@
       function images() {
         document.querySelectorAll('.markdown-section img').forEach(function (img) {
           if (img.dataset.ph) return; img.dataset.ph = 1;
-          var fb = function () { if (/\.png(\?|$)/i.test(img.src)) img.src = img.src.replace(/\.png/i, '.svg'); };
-          img.addEventListener('error', fb);
           var p = img.parentElement;
           if (p && p.tagName === 'P' && p.childNodes.length === 1 && img.alt) {
             var f = document.createElement('figure'), c = document.createElement('figcaption');
             c.textContent = img.alt; p.parentNode.insertBefore(f, p); f.appendChild(img); f.appendChild(c); p.parentNode.removeChild(p);
           }
-          if (img.complete && img.naturalWidth === 0) fb();
         });
       }
       function reveal() {

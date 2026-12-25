@@ -1,6 +1,6 @@
 # Top Voters & Resets
 
-![Top voters](../assets/img/top-voters.png)
+![Output of /vote top all](../assets/img/top-voters.jpg)
 
 ## Leaderboards
 
